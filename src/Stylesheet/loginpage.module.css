@@ -59,10 +59,81 @@
   margin-bottom: 20px;
 }
 
+.scrollHeader {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
 .welcomeHome {
   text-align: center;
-  font-weight: bold;
-  font-size: 2.2rem !important;
+  font-weight: 800;
+  font-size: 1.85rem !important;
+  color: #3e2723;
+  font-family: 'Cinzel Decorative', 'EB Garamond', serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.scrollOrnament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8b5a2b;
+  font-size: 0.75rem;
+}
+
+.scrollOrnament span {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8b5a2b, transparent);
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 4px;
+  bottom: 10px;
+  color: #6d4c3d;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.inputModal {
+  width: 100% !important;
+  padding-left: 28px !important;
+  padding-right: 30px !important;
+  font-size: 1.15rem !important;
+  border-bottom: 1.5px solid rgba(93, 64, 55, 0.45) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.inputModal:focus {
+  border-bottom-color: #8b4513 !important;
+  box-shadow: none !important;
+}
+
+.eyeToggle {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  background: transparent;
+  border: none;
+  color: #6d4c3d;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.eyeToggle:hover {
   color: #3e2723;
 }
 
@@ -177,6 +248,12 @@
   padding-left: 20px;
   font-size: 1.6rem;
   font-weight: 550;
+  color: #7c2d12;
+  transition: color 0.2s ease;
+}
+
+.forgot:hover {
+  color: #4a1808;
 }
 
 .buttons {
@@ -185,35 +262,41 @@
 }
 
 .buttontxt {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: bold;
-  background-color: #c5a059;
-  color: white;
+  background: linear-gradient(135deg, #d4af37 0%, #a67c32 100%);
+  color: #fffdf7;
   text-decoration: none;
-  border: none;
+  border: 1px solid rgba(120, 82, 24, 0.35);
   width: 100%;
-  max-width: 250px;
-  height: 50px;
+  max-width: 240px;
+  height: 44px;
   border-radius: 25px;
-  margin-top: 25px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  margin-top: 14px;
+  box-shadow: 0 4px 14px rgba(92, 61, 18, 0.28), inset 0 1px 0 rgba(255, 245, 204, 0.4);
   transition: all 0.3s ease;
 }
 
 .buttontxt:hover {
-  background-color: #b38f4d;
+  background: linear-gradient(135deg, #dfc053 0%, #966d26 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 18px rgba(92, 61, 18, 0.38);
 }
 
 .create {
   text-align: center;
   padding-top: 10px;
-  font-size: 1.8rem;
+  font-size: 1.25rem;
   justify-content: center !important;
   align-items: center;
-  font-weight: 580;
+  font-weight: 600;
+  color: #7c2d12;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.create:hover {
+  color: #4a1808;
 }
 
 .divider {

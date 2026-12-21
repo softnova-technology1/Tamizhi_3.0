@@ -26,49 +26,72 @@ import ContactUs from './Component/Contact/Contact';
 import { action as signUpAction } from './Component/LoginDetails/SignUp';
 import ChangePassword from './Component/LoginDetails/ChangePassword';
 import ResetPassword from './Component/LoginDetails/ResetPassword';
+import Profile from './Component/LoginDetails/Profile';
+import AdminCRM from './Component/Admin/AdminCRM';
 import { useContext, useEffect } from 'react';
 import { Context } from './Context/contextApi';
 import "./App.css";
 import Homes from './Component/Homes/Homes';
 import WriteContent from './Component/WriteContent/WriteContent';
-const tokenVal = localStorage.getItem('token');
 export default function App() {
-  const { findUserFunction, handleToken, handleSetLoading } =
+  const { tokenContext, findUserFunction, handleToken, handleSetLoading } =
     useContext(Context);
 
   useEffect(() => {
+    const activeToken =
+      typeof tokenContext === 'string' && tokenContext
+        ? tokenContext
+        : localStorage.getItem('token');
+
+    if (!activeToken) {
+      findUserFunction(null);
+      return;
+    }
+
+    if (!tokenContext) {
+      handleToken(activeToken);
+    }
+
+    let cancelled = false;
     async function findUser() {
       try {
         handleSetLoading(true);
-        let response = await fetch(
+        const response = await fetch(
           `${import.meta.env.VITE_APP_BACKEND_URL}/user/find-user`,
           {
             method: 'GET',
             headers: {
-              Authorization: tokenVal,
+              Authorization: activeToken,
             },
           },
         );
 
         if (!response.ok) {
-          throw new Error('null');
-        } else {
-          let responseVal = await response.json();
-          findUserFunction(responseVal);
-          handleToken(responseVal);
+          throw new Error('Unauthorized');
         }
-        handleSetLoading(false);
-      } catch (error) {
-        if (error.msg === 'null') {
+
+        const responseVal = await response.json();
+        if (!cancelled) {
+          findUserFunction(responseVal);
+        }
+      } catch {
+        if (!cancelled) {
+          localStorage.removeItem('token');
+          handleToken(null);
           findUserFunction(null);
         }
-        handleSetLoading(false);
+      } finally {
+        if (!cancelled) {
+          handleSetLoading(false);
+        }
       }
     }
-    if (tokenVal) {
-      findUser();
-    }
-  }, [findUserFunction, handleToken, handleSetLoading]);
+
+    findUser();
+    return () => {
+      cancelled = true;
+    };
+  }, [tokenContext, findUserFunction, handleToken, handleSetLoading]);
   const router = createBrowserRouter([
     {
       path: '/',
@@ -225,6 +248,10 @@ export default function App() {
           path: '/write',
           element: <WriteContent />,
         },
+        {
+          path: '/profile',
+          element: <Profile />,
+        },
       ],
     },
 
@@ -244,6 +271,10 @@ export default function App() {
     {
       path: '/change-password',
       element: <ChangePassword />,
+    },
+    {
+      path: '/tamizhi-admin-2027',
+      element: <AdminCRM />,
     },
   ]);
   return <RouterProvider router={router}></RouterProvider>;

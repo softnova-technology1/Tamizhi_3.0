@@ -2,7 +2,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Footer from './Homes/Footer';
 import ScrollToTop from './ScrollToTop';
 import styles from '../Stylesheet/Root.module.css';
-import Login from './LoginDetails/Login';
+import ScrollLoginModal from './LoginDetails/ScrollLoginModal';
 import { useContext, useEffect, useState } from 'react';
 import { Context } from '../Context/contextApi';
 import { Container, Row, Col } from 'react-bootstrap';
@@ -33,27 +33,8 @@ export default function Root() {
   }, []);
 
 
-  function handleModal() {
-    setShowModal((pre) => !pre);
-  }
-  const modalView = showModal && (
-    <div className={styles.modalOverlay}>
-      <div className={styles.modal}>
-        <div className={styles.modalContainer}>
-          <div className={styles.modalTop}>
-            <span
-              onClick={() => setShowModal(false)}
-              style={{ fontSize: '2.5rem' }}
-            >
-              &times;
-            </span>
-          </div>
-          <div className={styles.modalBody}>
-            <Login homePage={true} handleModal={handleModal} />
-          </div>
-        </div>
-      </div>
-    </div>
+  const modalView = (
+    <ScrollLoginModal isOpen={showModal} onClose={() => setShowModal(false)} />
   );
   useEffect(() => {
     document.addEventListener('scroll', (event) => {

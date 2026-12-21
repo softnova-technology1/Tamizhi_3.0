@@ -1,5 +1,6 @@
 
 import { Suspense, useContext, useState, lazy } from 'react';
+import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import log from '../../Stylesheet/loginpage.module.css';
 import { Button, Col, Container, Row } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
@@ -27,10 +28,20 @@ export default function Login({ homePage, handleModal }) {
   const [loading, handleSetLoading] = useState(false);
   const navigate = useNavigate();
 
+  async function fetchWithTimeout(url, options, timeoutMs = 20000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function handleGoogleSubmit(data) {
     try {
       handleSetLoading(true);
-      let response = await fetch(
+      let response = await fetchWithTimeout(
         `${import.meta.env.VITE_APP_BACKEND_URL}/user/login`,
         {
           method: 'POST',
@@ -57,11 +68,15 @@ export default function Login({ homePage, handleModal }) {
           setResponse('error');
         }
       }
-      handleSetLoading(false);
     } catch (error) {
-      handleSetLoading(false);
-      setGoogleResponse(error.message);
+      setGoogleResponse(
+        error.name === 'AbortError'
+          ? 'Server is waking up (timeout). Please try again.'
+          : error.message,
+      );
       setResponse('error');
+    } finally {
+      handleSetLoading(false);
     }
   }
 
@@ -75,7 +90,7 @@ export default function Login({ homePage, handleModal }) {
       };
       try {
         handleSetLoading(true);
-        let response = await fetch(
+        let response = await fetchWithTimeout(
           `${import.meta.env.VITE_APP_BACKEND_URL}/user/login`,
           {
             method: 'POST',
@@ -86,9 +101,9 @@ export default function Login({ homePage, handleModal }) {
           },
         );
         if (!response.ok) {
-          if (response.status === 404) {
+          if (response.status === 404 || response.status === 400 || response.status === 401) {
             let responseVal = await response.json();
-            setResponse(responseVal.msg);
+            setResponse(responseVal.msg || 'Invalid credentials');
           } else {
             throw new Error('Failed to submit');
           }
@@ -106,11 +121,14 @@ export default function Login({ homePage, handleModal }) {
             setResponse(responseVal.msg);
           }
         }
-
-        handleSetLoading(false);
       } catch (error) {
+        setResponse(
+          error.name === 'AbortError'
+            ? 'Server is waking up (timeout). Please try again.'
+            : 'error',
+        );
+      } finally {
         handleSetLoading(false);
-        setResponse('error');
       }
     } else {
       setResponse('data-entry-false');
@@ -164,7 +182,16 @@ export default function Login({ homePage, handleModal }) {
       )}
       <Container style={{ opacity: loading ? '0.3' : '', padding: homePage ? '0' : '' }}>
         {!homePage && <h1 className={log.welcome}>Welcome Back!</h1>}
-        {homePage && <h3 className={log.welcomeHome}>Welcome Back!</h3>}
+        {homePage && (
+          <div className={log.scrollHeader}>
+            <h3 className={log.welcomeHome}>Welcome Back!</h3>
+            <div className={log.scrollOrnament}>
+              <span />
+              <i>✦</i>
+              <span />
+            </div>
+          </div>
+        )}
         <Row className={`${log.head} align-items-center`} style={{justifyContent:"space-between", margin: 0, minHeight: homePage ? 'auto' : 'calc(100vh - 150px)'}}>
           <Col
             xs={12}
@@ -188,50 +215,68 @@ export default function Login({ homePage, handleModal }) {
                   </p>
                 )}
 
-                <Form.Control
-                  size="sm"
-                  type="text"
-                  list="autocompleteOff"
-                  autoComplete="nope"
-                  required
-                  value={fieldValue.emailOrphone}
-                  name="emailOrphone"
-                  placeholder="Email Address"
-                  className={log.input}
-                  onChange={(event) =>
-                    handleChange('emailOrphone', event.target.value)
-                  }
-                />
-                <Form.Control
-                  size="sm"
-                  type={`${fieldValue.showPassword ? 'text' : 'password'}`}
-                  list="autocompleteOff"
-                  value={fieldValue.password}
-                  autoComplete="nope"
-                  required
-                  placeholder="Enter Password"
-                  style={{ marginTop: homePage ? '15px' : '' }}
-                  className={log.inputpass}
-                  onChange={(event) =>
-                    handleChange('password', event.target.value)
-                  }
-                />
-                <div className={log.flex}>
-                  <div className={log.checkgap}>
-                    <input
-                      type="checkbox"
-                      className={log.check}
-                      value={fieldValue.showPassword}
-                      name="showPassword"
-                      onChange={(event) =>
-                        handleChange('showPassword', event.target.checked)
-                      }
-                    />
-                    <label className={log.label}>Show me</label>
-                  </div>
+                <div className={homePage ? log.inputGroup : ''}>
+                  {homePage && <Mail size={16} className={log.inputIcon} />}
+                  <Form.Control
+                    size="sm"
+                    type="text"
+                    list="autocompleteOff"
+                    autoComplete="nope"
+                    required
+                    value={fieldValue.emailOrphone}
+                    name="emailOrphone"
+                    placeholder="Email Address"
+                    className={`${log.input} ${homePage ? log.inputModal : ''}`}
+                    onChange={(event) =>
+                      handleChange('emailOrphone', event.target.value)
+                    }
+                  />
+                </div>
+                <div className={homePage ? log.inputGroup : ''}>
+                  {homePage && <Lock size={16} className={log.inputIcon} />}
+                  <Form.Control
+                    size="sm"
+                    type={`${fieldValue.showPassword ? 'text' : 'password'}`}
+                    list="autocompleteOff"
+                    value={fieldValue.password}
+                    autoComplete="nope"
+                    required
+                    placeholder="Enter Password"
+                    style={{ marginTop: homePage ? '12px' : '' }}
+                    className={`${log.inputpass} ${homePage ? log.inputModal : ''}`}
+                    onChange={(event) =>
+                      handleChange('password', event.target.value)
+                    }
+                  />
+                  {homePage && (
+                    <button
+                      type="button"
+                      className={log.eyeToggle}
+                      aria-label={fieldValue.showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => handleChange('showPassword', !fieldValue.showPassword)}
+                    >
+                      {fieldValue.showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  )}
+                </div>
+                <div className={log.flex} style={{ justifyContent: homePage ? 'flex-end' : 'space-between' }}>
+                  {!homePage && (
+                    <div className={log.checkgap}>
+                      <input
+                        type="checkbox"
+                        className={log.check}
+                        value={fieldValue.showPassword}
+                        name="showPassword"
+                        onChange={(event) =>
+                          handleChange('showPassword', event.target.checked)
+                        }
+                      />
+                      <label className={log.label}>Show me</label>
+                    </div>
+                  )}
                   <div>
                     <Link to="/reset-password">
-                      <p className={log.forgot}>Forgot Password?</p>
+                      <p className={log.forgot} style={homePage ? { paddingTop: '10px', fontSize: '1.15rem' } : undefined}>Forgot Password?</p>
                     </Link>
                   </div>
                 </div>

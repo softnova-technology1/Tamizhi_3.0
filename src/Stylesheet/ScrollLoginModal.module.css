@@ -1,0 +1,186 @@
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 12, 7, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 16px;
+}
+
+.scrollStage {
+  --scroll-w: 500px;
+  --scroll-h: 590px;
+  --roller-top-h: 74px;
+  --roller-bottom-h: 74px;
+  position: relative;
+  width: var(--scroll-w);
+  height: var(--scroll-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
+}
+
+/* Middle parchment layer clipped in sync with top & bottom rollers */
+.parchmentLayer {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/loginback.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 82px 58px 76px 58px;
+  overflow: hidden;
+  z-index: 1;
+  /* Cut out only the right tassel area so the interactive tassel layer animates cleanly without doubling */
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, 40px 115px;
+  -webkit-mask-position: 0 0, calc(100% - 2px) 56px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-size: 100% 100%, 40px 115px;
+  mask-position: 0 0, calc(100% - 2px) 56px;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+
+.formInner {
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Top & bottom wooden/gold rollers sliced from the same scroll artwork */
+.topRoller,
+.bottomRoller {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-image: url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/loginback.webp");
+  background-repeat: no-repeat;
+  background-size: 100% var(--scroll-h);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.topRoller {
+  top: 0;
+  height: var(--roller-top-h);
+  background-position: top center;
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, 40px 24px;
+  -webkit-mask-position: 0 0, calc(100% - 2px) 56px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-size: 100% 100%, 40px 24px;
+  mask-position: 0 0, calc(100% - 2px) 56px;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+
+.bottomRoller {
+  bottom: 0;
+  height: var(--roller-bottom-h);
+  background-position: bottom center;
+}
+
+/* Interactive right-side tassel sliced directly from the scroll artwork */
+.threadCloseBtn {
+  position: absolute;
+  top: 56px;
+  right: 2px;
+  width: 40px;
+  height: 115px;
+  background-color: transparent;
+  background-image: url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/loginback.webp");
+  background-repeat: no-repeat;
+  background-size: var(--scroll-w) var(--scroll-h);
+  background-position: calc(-1 * (var(--scroll-w) - 42px)) -56px;
+  border: none;
+  padding: 0;
+  cursor: grab;
+  z-index: 5;
+  transform-origin: top center;
+  outline: none;
+  transition: filter 0.25s ease;
+}
+
+.threadCloseBtn:active {
+  cursor: grabbing;
+}
+
+.threadCloseBtn:hover,
+.threadCloseBtn:focus-visible {
+  filter: drop-shadow(0 0 10px rgba(255, 215, 110, 0.85)) brightness(1.1);
+}
+
+.threadHint {
+  position: absolute;
+  top: 18px;
+  right: 44px;
+  white-space: nowrap;
+  background: rgba(34, 20, 10, 0.9);
+  color: #f6e3b4;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-family: 'EB Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.threadCloseBtn:hover .threadHint,
+.threadCloseBtn:focus-visible .threadHint {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media screen and (max-width: 530px) {
+  .scrollStage {
+    --scroll-w: min(92vw, 380px);
+    --scroll-h: 520px;
+    --roller-top-h: 66px;
+    --roller-bottom-h: 66px;
+  }
+
+  .parchmentLayer {
+    padding: 72px 36px 66px 36px;
+    -webkit-mask-size: 100% 100%, 34px 100px;
+    -webkit-mask-position: 0 0, calc(100% - 1px) 49px;
+    mask-size: 100% 100%, 34px 100px;
+    mask-position: 0 0, calc(100% - 1px) 49px;
+  }
+
+  .topRoller {
+    -webkit-mask-size: 100% 100%, 34px 20px;
+    -webkit-mask-position: 0 0, calc(100% - 1px) 49px;
+    mask-size: 100% 100%, 34px 20px;
+    mask-position: 0 0, calc(100% - 1px) 49px;
+  }
+
+  .threadCloseBtn {
+    top: 49px;
+    right: 1px;
+    width: 34px;
+    height: 100px;
+    background-position: calc(-1 * (var(--scroll-w) - 35px)) -49px;
+  }
+
+  .threadHint {
+    display: none;
+  }
+}

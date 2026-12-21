@@ -1,8 +1,9 @@
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect, useRef } from 'react';
 import styles from '../../Stylesheet/Navbar.module.css';
 import { FaSearch } from 'react-icons/fa';
 import { MdOutlineMenuOpen, MdPerson } from 'react-icons/md';
-import { Link, useNavigate } from 'react-router-dom';
+import { PenLine, LogOut, User } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Context } from '../../Context/contextApi';
 
 const kings = ['chola', 'chera', 'pandyan', 'kalabhra', 'pallavas'];
@@ -24,8 +25,10 @@ const searchTextContent = [
 
 const Header = () => {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [isSearchActive, setIsSearchActive] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const profileRef = useRef(null);
   const [category, setCategory] = useState({
     categorySelection: '',
     searchText: '',
@@ -35,11 +38,27 @@ const Header = () => {
     language,
     changeLanguage,
     handleToken,
+    findUser,
     findUserFunction,
     tokenContext,
   } = useContext(Context);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setShowProfileMenu(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setShowProfileMenu(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,6 +94,7 @@ const Header = () => {
     localStorage.removeItem('token');
     handleToken(null);
     findUserFunction(null);
+    setShowProfileMenu(false);
   }
 
   function handleClick(event) {
@@ -136,82 +156,116 @@ const Header = () => {
       <header className={`${styles.headerWrapper} fixed-top`}>
         <div className={styles.topBar}>
           <div className={styles.leftTop}>
-            <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '15px' }}>
-              <div className={styles.brandInfo}>
-                <span className={styles.brandMain}>
-                  <span className={styles.brandText}>TAMIZHI</span>
-                  <img src="https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/hoverimg.png" alt="" className={styles.logoHoverOverlay} aria-hidden="true" />
-                </span>
-              </div>
+            <Link to="/" className={styles.logoLink} aria-label="Tamizhi Home" title="Home">
+              <img
+                src="https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/FINAL-LOGO.webp"
+                alt="Tamizhi"
+                className={styles.brandLogoImg}
+              />
             </Link>
           </div>
 
-      
           <ul className={styles.navLinks}>
-            <li className={styles.navItem}><Link to="/" id={styles.home}>HOME</Link></li>
-            <li className={styles.navItem}>
+            <li className={`${styles.navItem} ${location.pathname.startsWith('/category') ? styles.activeNavItem : ''}`}>
               <Link to="/category" onClick={(e) => {
                 e.preventDefault();
                 navigate('/category');
               }}>CATEGORY</Link>
             </li>
-            <li className={styles.navItem}><Link to="/podcast">PODCAST</Link></li>
-            <li className={styles.navItem}><Link to="/about">ABOUT</Link></li>
-            <li className={styles.navItem}><Link to="/contact">CONTACT</Link></li>
-          
+            <li className={`${styles.navItem} ${location.pathname === '/podcast' ? styles.activeNavItem : ''}`}>
+              <Link to="/podcast">PODCAST</Link>
+            </li>
+            <li className={`${styles.navItem} ${location.pathname === '/about' ? styles.activeNavItem : ''}`}>
+              <Link to="/about">ABOUT</Link>
+            </li>
+            <li className={`${styles.navItem} ${location.pathname === '/contact' ? styles.activeNavItem : ''}`}>
+              <Link to="/contact">CONTACT</Link>
+            </li>
           </ul>
+
           <div className={styles.searchContainer}>
-            <div className={styles.categorySection}>
-              <select
-                className={styles.categorySelect}
-                aria-label="categorySelection"
-                name="categorySelection"
-                onChange={(event) =>
-                  handleCategorySelect(
-                    'categorySelection',
-                    event.target.value,
-                  )
-                }
-                value={category.categorySelection}
-              >
-                <option value="" disabled>CATEGORY</option>
-                <option value="/subcategory/history">HISTORY</option>
-                <option value="/subcategory/kings">KINGS</option>
-                <option value="/war">WAR</option>
-                <option value="/culture">CULTURE</option>
-                <option value="/temple">TEMPLE</option>
-                <option value="/architecture">ARCHITECTURE</option>
-                <option value="/historical_place">HISTORICAL PLACE</option>
-                <option value="/poet">POET</option>
-                <option value="/category-books">BOOKS</option>
-                <option value="/lord">LORD</option>
-                <option value="/excavation">EXCAVATION</option>
-                <option value="/mythology">MYTHOLOGY</option>
-              </select>
-            </div>
-
-            <div className={styles.verticalLine}></div>
-
             <input
               type="text"
-              placeholder="Search articles, manuscript..."
+              placeholder="Search articles, manuscripts..."
               className={styles.searchInput}
               onChange={(e) => handleSearch('searchText', e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleClick(e)}
             />
 
-            <button className={styles.searchIcon} onClick={handleClick}>
-              <FaSearch size={20} />
+            <button className={styles.searchIcon} onClick={handleClick} aria-label="Search">
+              <FaSearch size={16} />
             </button>
           </div>
+
           <div className={styles.actionButtons}>
-            <a href="/write" className={styles.writeBtn}>TO WRITE</a>
+            <Link to="/write" className={styles.writeBtn}>
+              <PenLine size={15} />
+              <span>TO WRITE</span>
+            </Link>
 
             {tokenContext ? (
-              <button className={styles.loginBtn} onClick={handleLogOut}>LOGOUT</button>
+              <div className={styles.profileWrapper} ref={profileRef}>
+                <button
+                  type="button"
+                  className={styles.profileAvatar}
+                  aria-label="User profile"
+                  aria-expanded={showProfileMenu}
+                  title={findUser?.name || 'Profile'}
+                  onClick={() => setShowProfileMenu((prev) => !prev)}
+                >
+                  <div className={styles.avatarImg}>
+                    {findUser?.picture ? (
+                      <img
+                        src={findUser.picture}
+                        alt={findUser.name || 'Profile'}
+                        className={styles.avatarPhoto}
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <MdPerson />
+                    )}
+                  </div>
+                </button>
+
+                {showProfileMenu && (
+                  <div className={styles.profileDropdown}>
+                    <div className={styles.profileHeader}>
+                      <div className={styles.profileName}>
+                        {findUser?.name || 'Tamizhi Reader'}
+                      </div>
+                      {findUser?.email && (
+                        <div className={styles.profileEmail}>{findUser.email}</div>
+                      )}
+                      {findUser?.authProvider && (
+                        <span className={styles.profileBadge}>
+                          {findUser.authProvider === 'google' ? 'Google Account' : 'Email Account'}
+                        </span>
+                      )}
+                    </div>
+                    <div className={styles.profileDivider} />
+                    <Link
+                      to="/profile"
+                      className={styles.profileMenuItem}
+                      onClick={() => setShowProfileMenu(false)}
+                    >
+                      <User size={15} />
+                      <span>My Profile</span>
+                    </Link>
+                    <button
+                      type="button"
+                      className={`${styles.profileMenuItem} ${styles.profileLogoutItem}`}
+                      onClick={handleLogOut}
+                    >
+                      <LogOut size={15} />
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
               <button className={styles.loginBtn} onClick={() => navigate('/login')}>LOGIN</button>
             )}
+
             <div className={styles.premiumLangSwitcher}>
               <button 
                 className={`${styles.langTab} ${language === 'en' ? styles.langTabActive : ''}`} 
@@ -225,23 +279,6 @@ const Header = () => {
               >
                 தமிழ்
               </button>
-            </div>
-
-            <div
-              className={styles.profileAvatar}
-              title={tokenContext ? "Logout" : "Login"}
-              onClick={() => {
-                if (tokenContext) {
-                  handleLogOut();
-                } else {
-                  navigate('/login');
-                }
-              }}
-              style={{ cursor: 'pointer' }}
-            >
-              <div className={styles.avatarImg}>
-                <MdPerson />
-              </div>
             </div>
           </div>
         </div>
