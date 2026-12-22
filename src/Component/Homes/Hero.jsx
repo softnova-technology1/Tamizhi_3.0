@@ -101,7 +101,7 @@ const Hero = () => {
             <div className={styles.stickyContainer}>
                 <div className={styles.overlay}></div>
                 <img
-                  src="https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/parralaxone.webp"
+                  src="/parralaxone-hd.png"
                     
                     className={styles.templeImageLayer1}
                     ref={pngRef}

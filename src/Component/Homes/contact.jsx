@@ -5,6 +5,7 @@ import emailjs from '@emailjs/browser';
 import { nameCheck, emailCheck, numberCheck } from '../../utility/Validation';
 import { Context } from '../../Context/contextApi';
 import ScrollTitle from './ScrollTitle';
+import { ArrowRight } from 'lucide-react';
 import {
   FaFacebookF,
   FaWhatsapp,
@@ -12,6 +13,37 @@ import {
   FaLinkedin,
 } from 'react-icons/fa';
 // import scrollVideo from '../../image/contactdove.mp4';
+const ContactPillarSvg = ({ className }) => (
+  <svg
+    className={className}
+    viewBox="0 0 44 380"
+    preserveAspectRatio="none"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <rect x="2" y="2" width="40" height="7" rx="1" stroke="#cfa15f" strokeWidth="1.3" fill="rgba(207, 161, 95, 0.14)" />
+    <path d="M5 9 H39 L35 17 H9 Z" stroke="#cfa15f" strokeWidth="1.2" fill="rgba(207, 161, 95, 0.08)" />
+    <path d="M9 17 H35 L30 25 H14 Z" stroke="#cfa15f" strokeWidth="1.2" />
+    <rect x="12" y="25" width="20" height="6" stroke="#cfa15f" strokeWidth="1.1" />
+    <path d="M13 31 H31 L27 39 H17 Z" stroke="#cfa15f" strokeWidth="1.1" />
+    <line x1="15" y1="45" x2="29" y2="45" stroke="#cfa15f" strokeWidth="1.2" />
+    <line x1="15" y1="49" x2="29" y2="49" stroke="#cfa15f" strokeWidth="1" />
+    <rect x="16" y="39" width="12" height="302" stroke="#cfa15f" strokeWidth="1.2" fill="rgba(207, 161, 95, 0.08)" />
+    <line x1="20" y1="49" x2="20" y2="331" stroke="#cfa15f" strokeWidth="0.9" strokeOpacity="0.7" />
+    <line x1="24" y1="49" x2="24" y2="331" stroke="#cfa15f" strokeWidth="0.9" strokeOpacity="0.7" />
+    <rect x="14" y="182" width="16" height="16" stroke="#cfa15f" strokeWidth="1.1" fill="rgba(207, 161, 95, 0.14)" />
+    <line x1="14" y1="190" x2="30" y2="190" stroke="#cfa15f" strokeWidth="1" />
+    <line x1="15" y1="331" x2="29" y2="331" stroke="#cfa15f" strokeWidth="1" />
+    <line x1="15" y1="335" x2="29" y2="335" stroke="#cfa15f" strokeWidth="1.2" />
+    <path d="M17 341 H27 L31 349 H13 Z" stroke="#cfa15f" strokeWidth="1.1" />
+    <rect x="12" y="349" width="20" height="6" stroke="#cfa15f" strokeWidth="1.1" />
+    <path d="M14 355 H30 L35 363 H9 Z" stroke="#cfa15f" strokeWidth="1.2" />
+    <path d="M9 363 H35 L39 371 H5 Z" stroke="#cfa15f" strokeWidth="1.2" fill="rgba(207, 161, 95, 0.08)" />
+    <rect x="2" y="371" width="40" height="7" rx="1" stroke="#cfa15f" strokeWidth="1.3" fill="rgba(207, 161, 95, 0.14)" />
+  </svg>
+);
+
 const ContactUs = () => {
   const [fieldValue, setFieldValue] = useState({
     firstName: '',
@@ -161,19 +193,59 @@ const ContactUs = () => {
       <div className="row align-items-center justify-content-around gap-5">
         <div className="col-md-5 mb-4 mb-md-0" id={styles.colsone}>
           <div className={styles.imageWrapper}>
-            <video
-              autoPlay
-              loop
-              muted
-              className={styles.contactImage}
-              preload="none"
+            <svg width="0" height="0" className={styles.archClipDefs} aria-hidden="true">
+              <defs>
+                <clipPath id="contactHexClip" clipPathUnits="objectBoundingBox">
+                  <polygon points="0.5,0.02 0.96,0.26 0.96,0.74 0.5,0.98 0.04,0.74 0.04,0.26" />
+                </clipPath>
+              </defs>
+            </svg>
+            <div className={styles.hexClipContainer}>
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className={styles.contactImage}
+                preload="none"
+              >
+                <source src="https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi-videos/dove.webm" type="video/mp4" />
+              </video>
+            </div>
+            <svg
+              className={styles.hexBorderSvg}
+              viewBox="0 0 400 440"
+              preserveAspectRatio="none"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
-              <source src="https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi-videos/dove.webm" type="video/mp4" />
-            </video>
+              <polygon
+                points="200,9 384,114 384,326 200,431 16,326 16,114"
+                stroke="#f7ecd8"
+                strokeWidth="6"
+                strokeLinejoin="round"
+              />
+              <polygon
+                points="200,5 388,112 388,328 200,435 12,328 12,112"
+                stroke="#cfa15f"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <polygon
+                points="200,20 374,120 374,320 200,420 26,320 26,120"
+                stroke="#cfa15f"
+                strokeWidth="1"
+                strokeOpacity="0.55"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
         </div>
         <div className="col-md-5" id={styles.colstwo}>
           <div className={styles.formWrapper}>
+            <ContactPillarSvg className={styles.pillarLeft} />
+            <ContactPillarSvg className={styles.pillarRight} />
             <h3 className={styles.formTitle}>
               {language === 'en' ? "Let's get connected" : "இணைந்திருப்போம்..."}
             </h3>
@@ -278,7 +350,8 @@ const ContactUs = () => {
 
                 <div className="col-12">
                   <button type="submit" className={styles.submitButton}>
-                    {language === 'en' ? "SUBMIT" : "அனுப்புக"}
+                    <span>{language === 'en' ? "SUBMIT" : "அனுப்புக"}</span>
+                    <ArrowRight size={15} className={styles.btnArrow} />
                   </button>
                 </div>
               </div>

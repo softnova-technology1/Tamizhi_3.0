@@ -1,115 +1,72 @@
 .topicsSection {
     background-color: transparent;
+    padding: 9.6rem 0;
 }
 
 .header {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    margin-bottom: 5rem;
+    margin-bottom: 3rem;
 }
 
 .title {
-    font-size: 3rem;
+    font-size: 3.5rem;
     font-weight: 800;
     text-transform: uppercase;
 }
 
-.languageSwitch {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    cursor: pointer;
-    background: var(--bg-light);
-    padding: 0.5rem 1.2rem;
-    border-radius: 999px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.langLabel {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text-main);
-}
-
-.toggleBox {
-    width: 50px;
-    height: 24px;
-    background-color: #eee;
-    border: 2px solid var(--primary);
-    border-radius: 999px;
-    position: relative;
-    transition: all 0.3s ease;
-}
-
-.circle {
-    width: 16px;
-    height: 16px;
-    background-color: var(--primary);
-    border-radius: 50%;
-    position: absolute;
-    left: 4px;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.moveRight {
-    left: calc(100% - 20px);
-}
-
-.viewAll {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    transition: color 0.2s;
-}
-
-.viewAll:hover {
-    color: var(--primary-hover);
-}
-
-.grid {
+/* 12-Column Asymmetric Bento Grid (7/5 and 5/7) */
+.bentoGrid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.75rem;
 }
 
-.smallGrid {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 1.5rem;
+.cardWide {
+    grid-column: span 7;
+}
+
+.cardNarrow {
+    grid-column: span 5;
 }
 
 .card {
     position: relative;
-    border-radius: 12px;
+    min-height: 320px;
+    border-radius: 34px;
     overflow: hidden;
     background-size: cover;
     background-position: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    min-height: 400px;
+    cursor: pointer;
+    border: 1.5px solid #cfa15f;
+    box-shadow: 0 16px 36px rgba(31, 13, 5, 0.28);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    outline: none;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-size: cover;
+    background-position: inherit;
+    transition: transform 0.65s ease;
+    z-index: 0;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-6px);
+    border-color: #d4af37;
+    box-shadow: 0 24px 48px rgba(31, 13, 5, 0.4), 0 0 24px rgba(207, 161, 95, 0.35);
 }
 
-.smallCard {
-    min-height: 200px;
-}
-
-.fullWidth {
-    grid-column: 1 / -1;
-    min-height: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.card:hover::before {
+    transform: scale(1.06);
 }
 
 .chola {
@@ -124,182 +81,137 @@
     background-image: url('https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/pandyan.webp');
 }
 
-/* .tamilar {
-    background-image: url('../image/pand.png');
-   
-} */
-
 .tamilarSmall {
     background-image: url('https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/Tamilars.webp');
     background-position: top;
 }
 
+/* Directional Bottom-Left Gradient Overlay */
 .overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 100%);
+    inset: 0;
+    background: linear-gradient(
+        25deg,
+        rgba(31, 13, 5, 0.94) 0%,
+        rgba(56, 27, 12, 0.68) 48%,
+        rgba(31, 13, 5, 0.18) 100%
+    );
     z-index: 1;
 }
 
-.overlayLight {
+/* Curved Inner Gold Frame */
+.innerFrame {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.3);
-    z-index: 1;
+    inset: 10px;
+    border-radius: 25px;
+    border: 1px solid rgba(207, 161, 95, 0.45);
+    pointer-events: none;
+    z-index: 2;
 }
 
 .content {
     position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 3rem;
-    color: var(--light);
+    z-index: 3;
+    max-width: 520px;
 }
 
-.content h3 {
-    font-size: 2rem;
-    color: var(--light);
-    margin-bottom: 1rem;
-}
-
-.content p {
-    color: #ddd;
-    margin-bottom: 2rem;
-    max-width: 80%;
-    font-size: 16px !important;
-}
-
-.btn {
-    background-color: var(--light);
-    color: var(--darker);
-    font-weight: 700;
-    padding: 1rem 2rem;
+.tagPill {
+    display: inline-block;
+    padding: 0.35rem 1rem;
     border-radius: 999px;
-    align-self: flex-start;
+    background: rgba(31, 13, 5, 0.82);
+    border: 1px solid #cfa15f;
+    color: #cfa15f;
     font-size: 1rem;
-    transition: all 0.2s;
-}
-
-.btn:hover {
-    background-color: var(--primary);
-}
-
-.contentBottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 2;
-    padding: 2rem;
-    color: var(--light);
-}
-
-.contentBottom h3 {
-    color: var(--light);
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    backdrop-filter: blur(4px);
+    margin-bottom: 0.7rem;
 }
-.contentBottom p{
-    font-size: 16px !important;
 
+.cardTitle {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 0.6rem 0;
+    text-shadow: 0 2px 10px rgba(31, 13, 5, 0.75);
 }
-.smallDesc {
-    font-size: 1rem;
-    color: #e0e0e0;
-    margin-bottom: 1rem;
-    max-width: 95%;
-    line-height: 1.4;
+
+.cardDesc {
+    font-size: 1.35rem;
+    line-height: 1.55;
+    color: #f5ebe0;
+    margin: 0 0 1.4rem 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
-    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.exploreLink {
-    color: var(--primary);
-    font-size: 1.2rem;
-    font-weight: 700;
-    display: flex;
+.ctaBtn {
+    display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-}
-
-.hugeText {
-    position: relative;
-    z-index: 2;
-    font-size: 2.5rem;
-    font-weight: 900;
-    color: var(--primary);
-    letter-spacing: 5px;
+    gap: 0.65rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    border: 1px solid #cfa15f;
+    background: linear-gradient(135deg, #cfa15f, #8c6a3e);
+    color: #1f0d05;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 18px rgba(31, 13, 5, 0.35);
 }
 
-@media (max-width: 1024px) {
+.ctaBtn:hover {
+    background: linear-gradient(135deg, #d4af37, #cfa15f);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(207, 161, 95, 0.45);
+}
+
+.btnArrow {
+    transition: transform 0.25s ease;
+}
+
+.ctaBtn:hover .btnArrow {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .cardWide,
+    .cardNarrow {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 768px) {
     .topicsSection {
-        padding-top: 3rem !important;
-        padding-bottom: 3rem !important;
+        padding: 5.6rem 0;
     }
-    .grid {
+
+    .bentoGrid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
     }
-    .header {
-        margin-bottom: 1.5rem !important;
-    }
-    .title {
-        font-size: 2.2rem;
-    }
-    .card {
-        min-height: 320px;
-    }
-    .content {
+
+    .cardWide,
+    .cardNarrow {
+        grid-column: span 1;
+        min-height: 270px;
+        border-radius: 26px;
         padding: 1.5rem;
     }
-    .content h3 {
-        font-size: 1.8rem;
-    }
-}
 
-@media (max-width: 480px) {
-    .topicsSection {
-        padding-top: 1.5rem !important;
-        padding-bottom: 2rem !important;
+    .innerFrame {
+        border-radius: 18px;
     }
-    .header {
-        margin-bottom: 1rem !important;
-    }
-    .title {
-        font-size: 1.5rem;
-    }
-    .card {
-        min-height: 280px;
-    }
-    .content {
-        padding: 1.2rem;
-    }
-    .content h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0.5rem;
-    }
-    .content p {
-        font-size: 14px !important;
-        margin-bottom: 1.2rem;
-    }
-    .contentBottom h3 {
-        font-size: 1rem;
-    }
-    .btn {
-        padding: 0.8rem 1.5rem;
-        font-size: 0.9rem;
+
+    .cardTitle {
+        font-size: 2.1rem;
     }
 }

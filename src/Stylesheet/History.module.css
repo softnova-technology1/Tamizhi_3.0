@@ -1,561 +1,239 @@
-
-.darkSection {
-  background-color: #1e1e1e;
-  color: white;
+.section {
+  background-color: transparent;
+  padding: 9.6rem 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.darkSection .wrapper {
-  color: white;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.8rem;
 }
 
-.darkSection .card {
-  background-color: #2a2a2a;
-  border-color: #444;
-  color: white;
-}
-
-.darkSection .text {
-  color: white;
-}
-
-.darkSection .button,
-.darkSection .more1 {
-  background-color: #444;
-  color: #eee;
-}
-
-.wrapper {
-
-  font-family: sans-serif;
+.eyebrow {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8b4513;
+  margin-bottom: 0.4rem;
 }
 
 .title {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 4rem;
-  font-family: 'Times New Roman', Times, serif;
-  color: #3b2f2f;
-  text-transform: capitalize;
-  letter-spacing: 2px;
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #3e2723;
+  margin: 0;
+  line-height: 1.05;
 }
 
-.grid {
+.rowsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.cardRow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+  perspective: 1200px;
 }
 
-@media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.categoryCard {
-  background: rgba(255, 250, 240, 0.2);
+.fanCard {
+  position: relative;
+  height: 300px;
+  border-radius: 32px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1.5px solid #cfa15f;
+  box-shadow: 0 18px 38px rgba(31, 13, 5, 0.24);
   display: flex;
   flex-direction: column;
-  padding: 1rem 1rem;
-  border: 1px solid rgba(93, 74, 74, 0.1);
-  border-radius: 12px;
-  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.4), 0 5px 15px rgba(0, 0, 0, 0.1);
-  font-family: 'Times New Roman', Times, serif;
-  margin-bottom: 2rem;
-  backdrop-filter: blur(2px);
-  transition: all 0.3s ease;
-}
-
-.categoryCard:hover {
-  background: rgba(255, 250, 240, 0.3);
-  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5), 0 15px 30px rgba(0, 0, 0, 0.2);
-  transform: translateY(-5px);
-}
-
-.imageFrame {
-  position: relative;
-  padding: 0px;
-  border: 2px solid #5d4a4a;
-  outline: 1px solid #5d4a4a;
-  outline-offset: 6px;
-  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6), 0 10px 20px rgba(0, 0, 0, 0.3);
-  margin: 10px 0;
-  margin-bottom: 2rem;
-  overflow: hidden;
-  background: #000;
-  transition: transform 0.3s ease;
-}
-
-.imageFrame:hover {
-  transform: scale(1.02);
-}
-
-.imageFrame::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border: 10px solid transparent;
-  border-image: radial-gradient(circle at center, transparent 70%, #5d4a4a 100%) 10;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.cardImage {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-  opacity: 0.95;
-}
-
-.cardInfo {
-  display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 1.5rem;
-  padding: 0.5rem 0;
+  padding: 2rem;
+  will-change: transform, opacity;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.cardText {
-  flex: 1;
+.fanCard:hover {
+  border-color: #d4af37;
+  box-shadow: 0 24px 48px rgba(31, 13, 5, 0.38), 0 0 22px rgba(207, 161, 95, 0.3);
 }
 
-.cardHeading {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #2b2323;
-  margin-bottom: 0.4rem;
-  text-align: left;
-}
-
-.cardTextDesc {
-  font-size: 1.5rem !important;
-  color: #3e3333;
-  line-height: 1.5;
-  margin-bottom: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-align: left;
-}
-
-.buttonbox {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.cardButton {
-  padding: 0.3rem 0.8rem;
-  background-color: #2c1d1d;
-  color: #dfdfdf;
-  border: 1px solid #4a3e3e;
-  border-radius: 5px;
-  font-size: 1.1rem;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  min-width: 80px;
-  text-transform: none;
-}
-
-.cardButton:hover {
-  background-color: #1a1111;
-  color: #fff;
-}
-
-.visually_hidden {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.button:hover {
-  background-color: #d10a7b;
-  border: 1px solid black;
-}
-
-.bgImage {
+.cardImg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -1;
+  transition: transform 0.65s ease;
 }
 
-.wrapper1 {
+.fanCard:hover .cardImg {
+  transform: scale(1.06);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    25deg,
+    rgba(31, 13, 5, 0.94) 0%,
+    rgba(56, 27, 12, 0.66) 52%,
+    rgba(31, 13, 5, 0.18) 100%
+  );
+  z-index: 1;
+}
+
+.cardInnerBorder {
+  position: absolute;
+  inset: 9px;
+  border-radius: 24px;
+  border: 1px solid rgba(207, 161, 95, 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cardTop {
   position: relative;
-  width: 100%;
-  min-height: 130vh;
-  color: white;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.numeral {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+}
+
+.tagPill {
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(31, 13, 5, 0.82);
+  border: 1px solid #cfa15f;
+  color: #cfa15f;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.cardBody {
+  position: relative;
+  z-index: 3;
+}
+
+.cardTitle {
+  font-size: 2.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 10px rgba(31, 13, 5, 0.75);
+}
+
+.cardDesc {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #f5ebe0;
+  margin: 0 0 1.2rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.overlay {
- 
-  padding: 40px;
-  text-align: center;
-  border-radius: 10px;
-  margin-top: 10%;
+.exploreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid #cfa15f;
+  background: linear-gradient(135deg, #cfa15f, #8c6a3e);
+  color: #1f0d05;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(31, 13, 5, 0.35);
 }
 
-.heading1 {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #eee;
-  margin-bottom: 50px;
-  text-shadow: 2px 2px 4px black;
+.exploreBtn:hover {
+  background: linear-gradient(135deg, #d4af37, #cfa15f);
+  transform: translateY(-2px);
 }
 
-.vanakkamImage {
-  max-width: 100%;
-  height: auto;
+.btnArrow {
+  transition: transform 0.25s ease;
 }
 
-.subtext {
-  margin-bottom: 100px;
+.exploreBtn:hover .btnArrow {
+  transform: translateX(4px);
 }
 
-.symbol {
-  margin-bottom: 70px;
-}
-
-.tamil2Image {
-  max-width: 100%;
-  height: auto;
-}
-
-.red {
-  color: #ff0000;
-}
-
-.orange {
-  color: #f5a623;
-}
-
-.white {
-  color: #fff;
-}
-
-.symbol img {
-  margin-bottom: 90px;
-  max-width: 18vh;
-}
-
-.templeRight {
-  position: absolute;
-  bottom: 10px;
-  right: 20px;
-
-  width: 200px;
-  height: 300px;
-  background-size: contain;
-  opacity: 0.7;
-}
-
-.tamil1Image {
- 
-  font-family: 'Ananthabairavi Regular';
-  font-size: 8rem;
-  font-display: swap;
-}
-
-.templeRight {
-  transform: translateY(-97px);
-}
-
-.redText {
-  color: red;
-  font-weight: bold;
-}
-
-.yellowText {
-  color: #f1c40f;
-
-  font-weight: bold;
-}
-
-.templeImage {
-  transform: skewy(15deg);
-}
-
-.image {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 12px 12px 0 0;
+/* More Categories Button */
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
 }
 
 .more1 {
-  background: #362a2a;
-  font-size: 1.8rem;
-  font-weight: bold;
-  padding: 1rem 3rem;
-  color: #e0d1d1;
-  border: 2px solid #5d4a4a;
-  border-radius: 50px;
+  padding: 0.95rem 2.4rem;
+  border-radius: 999px;
+  border: 1.5px solid #cfa15f;
+  background: #381b0c;
+  color: #cfa15f;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  font-family: 'Times New Roman', Times, serif;
+  transition: all 0.25s ease;
 }
 
-.decorativeDivider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2rem;
-  width: 100%;
+.more1:hover {
+  background: #cfa15f;
+  color: #1f0d05;
+  transform: translateY(-2px);
 }
 
-.dividerOrnament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.ornamentLine {
-  height: 1px;
-  background: linear-gradient(to right, transparent, #2b2323, transparent);
-  flex: 1;
-}
-
-.ornamentSymbol {
-  width: 30px;
-  height: 15px;
-  background-repeat: no-repeat;
-  background-position: center;
-  margin: 0 10px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 15" fill="none" stroke="%232b2323" stroke-width="1"><path d="M0 7.5h10M20 7.5h10M15 2.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>');
-}
-
-.more {
-  margin-top: 4%;
-  justify-content: center;
-  display: flex;
-}
-
-.bg {
-  height: 35rem;
-  width: 35rem;
-  background-color: #ff6363;
-  border-radius: 50%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -45%);
-  z-index: -1;
-  animation: circleExpand 0.6s ease-out forwards;
-}
-
-.cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-}
-
-.cta button {
-  background-color: #ff6363;
-  color: #fff;
-  font-weight: bold;
-  border: none;
-  border-radius: 4px;
-  padding: 0.8rem 2rem;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: transform 0.2s ease;
-}
-
-.cta button:active {
-  transform: scale(0.95);
-}
-
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scalePop {
-  0% {
-    transform: scale(0.8) translate(-50%, -45%);
-    opacity: 0;
-  }
-
-  100% {
-    transform: scale(1) translate(-50%, -45%);
-    opacity: 1;
-  }
-}
-
-@keyframes circleExpand {
-  0% {
-    transform: scale(0) translate(-50%, -45%);
-    opacity: 0;
-  }
-
-  100% {
-    transform: scale(1) translate(-50%, -45%);
-    opacity: 1;
-  }
-}
-
-@media (min-width: 1280px) and (max-height: 1440px) {
-
-
-  .title {
-    font-size: 2.6rem;
-  }
-}
-
-@media (min-width: 1920px) and (max-height: 1080px) {
-
-
-  .title {
-    font-size: 3rem;
-  }
-
-  .text {
-    font-size: 1.6rem;
-  }
-
-  .templeRight {
-    transform: translateY(-200px);
-  }
-}
-
-@media (min-width: 1440px) and (max-height: 900px) {
-
-
-  .title {
-    font-size: 2.5rem;
-  }
-
-  .text {
-    font-size: 1.3rem;
-  }
-
-  .templeRight {
-    display: none;
+/* Responsive */
+@media (max-width: 992px) {
+  .cardRow {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
-  .vanakkamImage {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .title {
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .cardHeading {
-    font-size: 1.3rem;
-  }
-
-  .cardTextDesc {
-    font-size: 1.2rem !important;
-  }
-
-  .tamil1Image {
-    font-size: 3.5rem;
-  }
-
-  .heading1 {
-    font-size: 2rem;
-    margin-bottom: 20px;
-  }
-
-  .templeRight {
-    display: none;
-  }
-
-  .wrapper1 {
+  .section {
+    padding: 5.6rem 0;
     min-height: auto;
-    padding: 2rem 0;
-  }
-}
-
-@media (min-width: 1691px) and (max-width: 2560px) {
-  .wrapper1 {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
   }
 
-  .vanakkamImage {
-    max-width: 770px;
-    height: auto;
+  .cardRow {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
   }
 
-  .tamil1Image {
-   
-    font-family: 'Ananthabairavi Regular';
-    font-size: 14rem;
-    font-display: swap;
-  }
-
-  .symbol img {
-    margin-bottom: 169px;
-    min-width: 17vh;
-  }
-
-  .templeRight {
-    transform: translateY(-140px);
-  }
-}
-
-@media (max-width: 480px) {
-  .title {
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
-  }
-  .cardHeading {
-    font-size: 1.2rem;
-  }
-  .cardTextDesc {
-    font-size: 1.1rem !important;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-  }
-  .cardInfo {
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-  .buttonbox {
-    justify-content: flex-start;
-  }
-  .more1 {
-    font-size: 1.2rem;
-    padding: 0.8rem 2rem;
+  .fanCard {
+    height: 270px;
   }
 }

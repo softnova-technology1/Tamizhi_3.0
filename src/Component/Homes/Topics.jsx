@@ -8,74 +8,117 @@ import { useNavigate } from 'react-router-dom';
 const Topics = () => {
     const { language } = useContext(Context);
     const navigate = useNavigate();
+
+    const cards = [
+        {
+            id: 'chola',
+            variant: styles.cardWide,
+            imageClass: styles.chola,
+            tagEn: '300 BCE – 1297 CE',
+            tagTa: 'கிமு 300 – கிபி 1297',
+            titleEn: 'CHOLA DYNASTY',
+            titleTa: 'சோழர் அரசாட்சி',
+            descEn: 'The Cholas were a prominent dynasty in South India from the Sangam Age, renowned for monumental temples, bronze artistry, and vast maritime trade.',
+            descTa: 'சோழர்கள் தென்னிந்தியாவில் ஒரு முக்கிய வம்சமாக இருந்தனர்; சங்க காலம் முதல் கட்டிடக்கலை மற்றும் வெளிநாட்டு வர்த்தகத்தில் சிறந்து விளங்கினர்.',
+            ctaEn: 'READ MORE',
+            ctaTa: 'மேலும் பார்க்க',
+            route: '/kings/chola',
+        },
+        {
+            id: 'historical',
+            variant: styles.cardNarrow,
+            imageClass: styles.historical,
+            tagEn: 'HERITAGE SITES',
+            tagTa: 'பாரம்பரியம்',
+            titleEn: 'HISTORICAL PLACES',
+            titleTa: 'பாரம்பரிய இடங்கள்',
+            descEn: 'Tamil Nadu is home to timeless UNESCO heritage landmarks, rock-cut sanctuaries, and architectural marvels that reflect centuries of culture.',
+            descTa: 'இந்தியாவின் தெற்குப் பகுதியில் அமைந்துள்ள தமிழ்நாடு, அதன் வளமான கலாச்சார பாரம்பரியம் மற்றும் வரலாற்று அடையாளங்களுக்குப் பெயர் பெற்றது.',
+            ctaEn: 'EXPLORE',
+            ctaTa: 'ஆராயுங்கள்',
+            route: '/historical_place',
+        },
+        {
+            id: 'tamilar',
+            variant: styles.cardNarrow,
+            imageClass: styles.tamilarSmall,
+            tagEn: 'CULTURE & ROOTS',
+            tagTa: 'மொழி & பண்பாடு',
+            titleEn: 'TAMILAR',
+            titleTa: 'தமிழர்',
+            descEn: 'The Tamils are an ancient Dravidian ethnolinguistic civilization united by the classical Tamil language, Sangam poetry, and living traditions.',
+            descTa: 'தமிழர்கள் திராவிட இனமொழிக் குழுவாகும்; உலகின் தொன்மையான செம்மொழியாம் தமிழ் மொழி மற்றும் பண்பாட்டு வேர்களைக் கொண்டவர்கள்.',
+            ctaEn: 'EXPLORE',
+            ctaTa: 'ஆராயுங்கள்',
+            route: '/history/thamizhar',
+        },
+        {
+            id: 'pandyan',
+            variant: styles.cardWide,
+            imageClass: styles.pandyan,
+            tagEn: 'MADURAI SANGAM',
+            tagTa: 'மதுரைத் தமிழ்ச்சங்கம்',
+            titleEn: 'PANDYAN DYNASTY',
+            titleTa: 'பாண்டியர் அரசாட்சி',
+            descEn: 'Earliest of the Muvendhar and famed patrons of the Tamil Sangams in Madurai, the Pandyas flourished through pearl fisheries and classical literature.',
+            descTa: 'பாண்டியர்கள் மூவேந்தர்களில் முந்தியவர்கள்; தங்கள் தலைநகரான மதுரையில் நடைபெற்ற தமிழ் சங்கங்களின் ஆதரவாளர்களாகப் புகழ் பெற்றவர்கள்.',
+            ctaEn: 'READ MORE',
+            ctaTa: 'மேலும் பார்க்க',
+            route: '/kings/pandyan',
+        },
+    ];
+
     return (
         <section className={`section-padding ${styles.topicsSection}`}>
-            <div className={`container`}>
+            <div className="container">
                 <div className={styles.header}>
                     <ScrollTitle className={styles.title}>
                         {language === 'en' ? 'INTERESTING TOPICS' : 'சுவாரசியமான தலைப்புகள்'}
                     </ScrollTitle>
                 </div>
-                <div className={styles.grid}>
-                    <div className={`${styles.card} ${styles.chola}`}>
-                        <div className={styles.content}>
-                            <h3>{language === 'en' ? 'CHOLA DYNASTY' : 'சோழர் அரசாட்சி'}</h3>
-                            <p>
-                                {language === 'en' 
-                                    ? 'The Cholas were a prominent dynasty in South India, and they played a significant role in the Sangam Age, which is generally considered to span from 300 BCE to 1297 CE. During this period, the Cholas engaged in extensive trade both within the Indian.....' 
-                                    : 'சோழர்கள் தென்னிந்தியாவில் ஒரு முக்கிய வம்சமாக இருந்தனர், மேலும் அவர்கள் சங்க காலத்தில் குறிப்பிடத்தக்க பங்கைக் கொண்டிருந்தனர் இது பொதுவாக கிமு 300 முதல் கிபி 1297 வரை நீடித்ததாகக் கருதப்படுகிறது. இந்த காலகட்டத்தில், சோழர்கள் இந்திய துணைக் கண்டத்திலும் வெளிநாடுகளுடனும் விரிவான வர்த்தகத்தில் ஈடுபட்டனர்.'}
-                            </p>
-                            <button className={styles.btn} onClick={() => navigate('/kings/chola')}>
-                                {language === 'en' ? 'READ MORE' : 'மேலும் பார்க்க'}
-                            </button>
-                        </div>
-                        <div className={styles.overlay}></div>
-                    </div>
 
-                    <div className={styles.smallGrid}>
-                        <div className={`${styles.card} ${styles.smallCard} ${styles.historical}`} onClick={() => navigate('/historical_place')}>
-                            <div className={styles.contentBottom}>
-                                <h3>{language === 'en' ? 'HISTORICAL PLACES' : 'பாரம்பரிய இடங்கள்'}</h3>
-                                <p className={styles.smallDesc}>
-                                    {language === 'en'
-                                        ? 'Tamil Nadu, a state located in the southern part of India, is known for its rich cultural heritage historical landmarks, and architectural marvels. The state is home to numerous historical places that reflect....'
-                                        : 'இந்தியாவின் தெற்குப் பகுதியில் அமைந்துள்ள தமிழ்நாடு, அதன் வளமான கலாச்சார பாரம்பரியம், வரலாற்று அடையாளங்கள் மற்றும் கட்டிடக்கலை அற்புதங்களுக்கு பெயர் பெற்றது.'}
-                                </p>
-                                <span className={styles.exploreLink}>
-                                    {language === 'en' ? 'EXPLORE' : 'ஆராயுங்கள்'} <ArrowRight size={14} />
+                <div className={styles.bentoGrid}>
+                    {cards.map((card) => (
+                        <div
+                            key={card.id}
+                            className={`${styles.card} ${card.variant} ${card.imageClass}`}
+                            onClick={() => navigate(card.route)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    navigate(card.route);
+                                }
+                            }}
+                        >
+                            <div className={styles.overlay} />
+                            <div className={styles.innerFrame} />
+
+                            <div className={styles.content}>
+                                <span className={styles.tagPill}>
+                                    {language === 'en' ? card.tagEn : card.tagTa}
                                 </span>
-                            </div>
-                            <div className={styles.overlay}></div>
-                        </div>
-                        <div className={`${styles.card} ${styles.smallCard} ${styles.tamilarSmall}`}>
-                            <div className={styles.contentBottom}>
-                                <h3>{language === 'en' ? 'TAMILAR' : 'தமிழர்'}</h3>
-                                <p className={styles.smallDesc}>
-                                    {language === 'en'
-                                        ? 'The Tamils, also known as the Tamilar, are a Dravidian ethnolinguistic group who natively speak the Tamil language and trace their ancestry mainly to the southern part of the Indian subcontinent...'
-                                        : 'தமிழர்கள் என்றும் அழைக்கப்படும் தமிழர்கள், திராவிட இனமொழிக் குழுவாகும், அவர்கள் தமிழ் மொழியை பூர்வீகமாகப் பேசுகிறார்கள்.'}
+                                <h3 className={styles.cardTitle}>
+                                    {language === 'en' ? card.titleEn : card.titleTa}
+                                </h3>
+                                <p className={styles.cardDesc}>
+                                    {language === 'en' ? card.descEn : card.descTa}
                                 </p>
-                                <span className={styles.exploreLink} onClick={() => navigate('/history/thamizhar')}>
-                                    {language === 'en' ? 'EXPLORE' : 'ஆராயுங்கள்'} <ArrowRight size={14} />
-                                </span>
+                                <button
+                                    type="button"
+                                    className={styles.ctaBtn}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        navigate(card.route);
+                                    }}
+                                >
+                                    <span>{language === 'en' ? card.ctaEn : card.ctaTa}</span>
+                                    <ArrowRight size={15} className={styles.btnArrow} />
+                                </button>
                             </div>
-                            <div className={styles.overlay}></div>
                         </div>
-                    </div>
-                    <div className={`${styles.card} ${styles.fullWidth} ${styles.pandyan}`}>
-                        <div className={styles.content}>
-                            <h3>{language === 'en' ? 'PANDYAN DYNASTY' : 'பாண்டியர் அரசாட்சி'}</h3>
-                            <p>
-                                {language === 'en'
-                                    ? 'The Pandyas were the earliest of the Muvendhar and were of high antiquity being mentioned by Kātyāyana and Valmiki.However the establishment of a Pandya territory is not known until the sixth century under King Kadungon who liberated the Pandya country from the Kalabhras. Xuanzang reports that Jainism was flourishing while Buddhism was declining during this period.They were famous for being patrons of the Tamil Sangams which were held in their capital, Madurai....'
-                                    : 'பாண்டியர்கள் மூவேந்தர்களில் முந்தியவர்கள் மற்றும் பழமை வாய்ந்தவர்கள். அவர்கள் தங்கள் தலைநகரான மதுரையில் நடைபெற்ற தமிழ் சங்கங்களின் ஆதரவாளர்களாக புகழ் பெற்றனர். இந்தத் பேரரசு அதன் முத்து மீன்பிடி மற்றும் கடல்சார் வர்த்தகத்திற்கு பெயர் பெற்றது.'}
-                            </p>
-                            <button className={styles.btn}>
-                                {language === 'en' ? 'READ MORE' : 'மேலும் பார்க்க'}
-                            </button>
-                        </div>
-                        <div className={styles.overlay}></div>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>

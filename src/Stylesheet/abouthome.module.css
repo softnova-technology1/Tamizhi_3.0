@@ -1,263 +1,288 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=EB+Garamond:wght@400;500;600&display=swap');
-
 .aboutContainer {
-  display: flex;
-  justify-content: space-between;
+  background-color: transparent;
+  padding: 9.6rem 0;
+  overflow: hidden;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
   align-items: center;
-  padding: 80px 100px;
-  background-color: #fdf5e631;
-  background-size: 40px 40px;
-  background-position: 0 0, 20px 20px;
-  gap: 60px;
-  flex-wrap: wrap;
-  position: relative;
-  border: 20px solid transparent;
-  border-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L80 0 L80 80 L0 80 Z' fill='none' stroke='%235d4037' stroke-width='4'/%3E%3Ccircle cx='0' cy='0' r='10' fill='%235d4037'/%3E%3Ccircle cx='80' cy='0' r='10' fill='%235d4037'/%3E%3Ccircle cx='0' cy='80' r='10' fill='%235d4037'/%3E%3Ccircle cx='80' cy='80' r='10' fill='%235d4037'/%3E%3C/svg%3E") 30 stretch;
-  box-shadow: inset 0 0 100px rgba(139, 69, 19, 0.1);
-  margin-top: 40px;
+  gap: 3.5rem;
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
-.aboutContainer::before,
-.aboutContainer::after {
-  content: '';
-  position: absolute;
-  width: 50px;
-  height: 50px;
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.6;
-}
-
-.aboutContainer::before {
-  top: 10px;
-  left: 10px;
-  border-top: 3px solid #5d4037;
-  border-left: 3px solid #5d4037;
-}
-
-.aboutContainer::after {
-  bottom: 10px;
-  right: 10px;
-  border-bottom: 3px solid #5d4037;
-  border-right: 3px solid #5d4037;
-}
-
+/* Left Column */
 .textSection {
-  flex: 1;
-  max-width: 700px;
-  position: relative;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
 }
 
-.textSection h2 {
-  font-family: 'Playfair Display', serif;
+.titleWrap {
+  margin-bottom: 1.6rem;
+}
+
+.title {
   font-size: 3.5rem;
   font-weight: 800;
   color: #3e2723;
-  margin-bottom: 40px;
-  position: relative;
-  display: inline-block;
+  text-transform: uppercase;
 }
 
-.textSection h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 100px;
-  height: 4px;
-  background: #8b4513;
-  border-radius: 2px;
+.subHeading {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1f0d05;
+  margin: 0 0 1.6rem 0;
+  max-width: 520px;
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
-.textSection p {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.5rem;
-  line-height: 1.6;
-  color: #4e342e;
-  margin-bottom: 30px;
-  text-align: left; 
-  font-weight: 500;
-  word-spacing: normal;
+.bodyText {
+  font-size: 1.45rem;
+  line-height: 1.7;
+  color: #3e2723;
+  margin: 0 0 1.4rem 0;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 0.8rem 0 2.2rem 0;
+}
+
+.heritagePill {
+  padding: 0.5rem 1.15rem;
+  border-radius: 6px;
+  border: 1px solid rgba(139, 69, 19, 0.45);
+  background: rgba(255, 248, 234, 0.55);
+  color: #3e2723;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ctaWrap {
+  display: flex;
+  align-items: center;
+}
+
+.ctaLink {
+  text-decoration: none;
 }
 
 .aboutButton {
-  padding: 15px 40px;
-  background-color: #5d4037;
-  color: #fff;
-  border: none;
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 2.2rem;
+  border-radius: 999px;
+  border: 1px solid #cfa15f;
+  background: linear-gradient(135deg, #cfa15f, #8c6a3e);
+  color: #1f0d05;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 2px;
   cursor: pointer;
-  transition: all 0.4s ease;
-  box-shadow: 4px 4px 0px #979794;
-  border-radius: 2px;
+  transition: all 0.28s ease;
+  box-shadow: 0 8px 20px rgba(31, 13, 5, 0.2);
 }
 
 .aboutButton:hover {
-  background-color: #8b4513;
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #3e2723;
+  background: linear-gradient(135deg, #d4af37, #cfa15f);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(207, 161, 95, 0.4);
 }
 
-.imageSection {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+.btnArrow {
+  transition: transform 0.25s ease;
+}
+
+.aboutButton:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+/* Right Column: Dual Overlapping Arch & Archive Stack */
+.visualColumn {
   position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1.5rem 0 4.5rem 6rem;
 }
 
-.imageSection::before {
-  content: '';
+/* Primary Dravidian Cusped Arch Frame */
+.archSvgClipDefs {
   position: absolute;
-  top: -15px;
-  right: -10px;
-  width: 90%;
-  height: 100%;
-  border: 2px solid #8b4513;
-  background-color: #8b4513;
-  z-index: 0;
-  border-top-left-radius: 100px;
-  border-bottom-right-radius: 100px;
-  border-bottom-left-radius: 100px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
-.aboutImage {
-  width: 90%;
-  height: auto;
-  object-fit: cover;
-  filter: sepia(0.3) contrast(1.1);
-  border: 8px solid #fff;
-  border-top-left-radius: 100px;
-  border-bottom-right-radius: 100px;
-  border-bottom-left-radius: 100px;
-  border-top-right-radius: 100px;
-  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.2);
+.primaryArchOuter {
+  position: relative;
+  width: 540px;
+  height: 660px;
+  filter: drop-shadow(0 22px 40px rgba(31, 13, 5, 0.28));
   z-index: 1;
-  transition: transform 0.5s ease;
 }
 
-.aboutImage:hover {
-  transform: scale(1.02);
-}
-
-@media (max-width: 1024px) {
-  .aboutContainer {
-    flex-direction: column !important;
-    padding: 60px 30px;
-    text-align: center;
-    gap: 40px;
-  }
-
-  :global(.d-flex) {
-    flex-direction: column !important;
-  }
-
-  .textSection {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 40px;
-  }
-
-  .textSection p {
-    text-align: center;
-    font-size: 1.4rem;
-  }
-
-  .imageSection {
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .imageSection::before {
-    display: none;
-  }
-
-  .aboutImage {
-    width: 100%;
-    max-height: 400px;
-    object-position: center;
-  }
-
-  .textSection h2::after {
-    display: none !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .aboutContainer {
-    padding: 40px 20px;
-    border-width: 10px;
-  }
-
-  .textSection h2 {
-    font-size: 2rem;
-    margin-bottom: 25px;
-  }
-
-  .textSection p {
-    font-size: 1.3rem;
-  }
-
-  .imageSection {
-    margin-top: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .aboutContainer {
-    padding: 30px 15px;
-  }
-  .textSection h2 {
-    font-size: 1.8rem;
-    margin-bottom: 20px;
-  }
-  .textSection p {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    text-align: left; 
-  }
-  .topDecoration{
-    display: none;
-  }
-  .decorativeIcon{
-    display: none;
-  }
-  .aboutButton {
-    padding: 10px 25px;
-    font-size: 0.85rem;
-  }
-}
-
-
-@media (min-width: 1800px) {
-  .aboutContainer {
-    padding: 100px 150px;
-  }
-}
-
-.topDecoration {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200px;
-  opacity: 0.5;
-}
-
-.decorativeIcon {
-  margin-bottom: 20px;
-}
-
-.visually_hidden {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
+.primaryArchInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: url(#dravidianArchClip);
   overflow: hidden;
+  background: #1f0d05;
+}
+
+.archBorderSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.archVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.archVignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(31, 13, 5, 0.72) 0%,
+    rgba(31, 13, 5, 0.08) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.archBadge {
+  position: absolute;
+  bottom: 1.6rem;
+  right: 1.6rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 8px;
+  background: rgba(31, 13, 5, 0.78);
+  border: 1px solid rgba(207, 161, 95, 0.55);
+  color: #f5ebe0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+/* Secondary Overlapping Ancient Archive Card */
+.secondaryCard {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 330px;
+  height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid #f7ecd8;
+  outline: 1.5px solid #cfa15f;
+  box-shadow: 0 20px 42px rgba(31, 13, 5, 0.35);
+  z-index: 3;
+  transition: transform 0.35s ease;
+}
+
+.secondaryCard:hover {
+  transform: translateY(-6px);
+}
+
+.secondaryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.secondaryVignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(31, 13, 5, 0.78) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.archiveBadge {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  background: rgba(31, 13, 5, 0.8);
+  border: 1px solid rgba(207, 161, 95, 0.55);
+  color: #f5ebe0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .visualColumn {
+    justify-content: center;
+    padding: 1rem 0 3.5rem 0;
+  }
+
+  .secondaryCard {
+    left: 5%;
+  }
+}
+
+@media (max-width: 576px) {
+  .aboutContainer {
+    padding: 5.6rem 0;
+  }
+
+  .subHeading {
+    font-size: 2.1rem;
+  }
+
+  /* Primary Dravidian Cusped Arch Frame */
+.archSvgClipDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.primaryArchOuter {
+    width: 280px;
+    height: 360px;
+  }
+
+  .secondaryCard {
+    width: 175px;
+    height: 165px;
+    left: 0;
+  }
 }
