@@ -1,11 +1,18 @@
+/* ============================================================
+   TAMIZHI ARCHIVE READING SHELL
+   Shared by History, Kings, War, Culture, Temple, Books, etc.
+   ============================================================ */
+
 .rootContainer {
   margin: 0;
   width: 100%;
   max-width: 100%;
   padding: 0;
-  background-color: #f0f0f0;
+  background-color: #f3e8d0;
   min-height: 100vh;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
 }
 
 .bannerRow {
@@ -18,52 +25,43 @@
 }
 
 .darkTheme.rootContainer {
-  background-color: #121212;
+  background-color: #140f0b;
 }
 
 .ancientCard {
-  background-color: #fdf5e6;
-  border: 1px solid #d4af37;
+  background-color: #f5ebd6;
+  border-top: none;
+  border-bottom: 1px solid rgba(180, 134, 58, 0.35);
   border-radius: 0;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), inset 0 0 100px rgba(184, 134, 11, 0.1);
-  padding: 2rem 5% 4rem 5%;
+  box-shadow: inset 0 26px 56px rgba(62, 34, 14, 0.08),
+    inset 0 -26px 46px rgba(62, 34, 14, 0.06);
+  padding: 3.4rem clamp(2rem, 3.8vw, 5.2rem) 5.6rem;
   position: relative;
-  font-family: 'EB Garamond', serif;
-  color: #3e2723;
+  color: #2f1b10;
   margin: 0;
 }
 
-.ancientCard::before,
-.ancientCard::after {
-  content: '❧';
-  position: absolute;
-  font-size: 2.5rem;
-  color: #d4af37;
-  opacity: 0.6;
-}
-
-.ancientCard::before {
-  top: 2rem;
-  left: 1.5rem;
-}
-
-.ancientCard::after {
-  bottom: 2rem;
-  right: 1.5rem;
-}
-
 .darkTheme .ancientCard {
-  background-color: #1a1a1b;
-  background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
-  border-color: #8b6b1d;
-  color: #e0d0b0;
-  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6), inset 0 0 120px rgba(0, 0, 0, 0.9);
+  background-color: #1a130e;
+  background-image: linear-gradient(
+      180deg,
+      rgba(22, 14, 8, 0.92) 0%,
+      rgba(26, 17, 11, 0.96) 100%
+    ) !important;
+  border-color: rgba(207, 161, 95, 0.25);
+  color: #e9dcc2;
+  box-shadow: inset 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 .contentContainer {
-  padding: 0 1rem 2rem 2rem;
+  padding: 0 0.6rem 2rem 3.4rem;
   min-height: 70vh;
-  animation: fadeIn 0.8s ease-out;
+  border-left: 1px solid rgba(139, 98, 42, 0.22);
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.darkTheme .contentContainer {
+  border-left-color: rgba(212, 175, 55, 0.2);
 }
 
 @keyframes fadeIn {
@@ -71,7 +69,6 @@
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -79,160 +76,75 @@
 }
 
 .sideNavContainer {
-  max-height: 85vh;
+  max-height: calc(100vh - 110px);
   overflow-y: auto;
   position: sticky;
-  top: 100px;
-  padding-right: 1.5rem;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  top: 96px;
+  padding-right: 3rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 110, 45, 0.35) transparent;
 }
 
 .sideNavContainer::-webkit-scrollbar {
-  display: none;
+  width: 5px;
 }
 
-.sideNavContainer h1,
-.sideNavContainer h2 {
-  font-size: 2.8rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-}
-
-.sideNavContainer h3 {
-  font-size: 1.3rem !important;
-  margin-top: 1.5rem !important;
-  margin-bottom: 0.5rem !important;
-}
-
-.sideNavContainer p,
-.sideNavContainer li {
-  font-size: 1.6rem;
-  line-height: 1.6;
-  margin-bottom: 1.2rem;
+.sideNavContainer::-webkit-scrollbar-thumb {
+  background: rgba(154, 110, 45, 0.35);
+  border-radius: 999px;
 }
 
 .ancientCard img {
-  box-shadow: none !important;
-  border-radius: 4px;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ancientCard img:hover {
-  transform: translateY(-2px);
-  box-shadow: none !important;
-}
-
+/* Harmonized editorial text rules inside reading shell */
 .ancientCard h1,
 .ancientCard h2 {
-  font-family: 'Cinzel', serif !important;
-  font-size: 2.8rem !important;
-  color: #1a0f0a !important;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  border-bottom: 2px double rgba(212, 175, 55, 0.4);
-  padding-bottom: 1.5rem;
-  margin-bottom: 3rem;
-  text-align: center;
-  font-weight: 700 !important;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #26140a;
 }
 
 .darkTheme .ancientCard h1,
 .darkTheme .ancientCard h2 {
-  color: #d4af37 !important;
-  border-bottom-color: rgba(212, 175, 55, 0.3);
+  color: #f0d58e;
 }
 
 .ancientCard h3 {
-  font-family: 'Cinzel', serif !important;
-  font-size: 1.9rem !important;
-  font-weight: 800 !important;
-  color: #2b1810 !important;
-  margin-top: 3rem !important;
-  margin-bottom: 1.5rem !important;
-  letter-spacing: 1px;
-  text-align: left;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #361d10;
 }
 
 .darkTheme .ancientCard h3 {
-  color: #c9b380 !important;
+  color: #e4c682;
 }
 
-.ancientCard p,
-.ancientCard li {
-  font-size: 1.8rem !important;
-  line-height: 1.8 !important;
-  text-align: justify;
-  margin-bottom: 1.5rem;
-  color: #181109 !important;
-  font-weight: 500 !important;
-  font-family: 'EB Garamond', serif !important;
-}
-
-:global(html[lang="ta"]) .ancientCard p,
-:global(html[lang="ta"]) .ancientCard li {
-  text-align: left;
-}
-
-.ancientCard li {
-  margin-bottom: 2rem;
-  list-style-type: '❧ ';
-  padding-left: 1rem;
+.ancientCard p {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  color: #2d1e14;
 }
 
 .darkTheme .ancientCard p,
 .darkTheme .ancientCard li {
-  color: #bca08d;
+  color: #dfd3bc;
 }
 
-.contentContainer button {
-  background-color: transparent;
-  border: 1px solid #d4af37;
-  color: #8b4513;
-  font-family: 'Cinzel', serif;
-  font-size: 1.4rem;
-  text-transform: uppercase;
-  padding: 0.8rem 1.8rem;
-  transition: all 0.3s;
-  cursor: pointer;
-  letter-spacing: 1px;
-}
-
-.contentContainer button:hover {
-  background-color: #d4af37;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-}
-
-.darkTheme .contentContainer button {
-  color: #d4af37;
-}
-
-.darkTheme .contentContainer button:hover {
-  background-color: #b8860b;
-  color: #000;
+.mobileHidden {
+  display: block;
 }
 
 @media (max-width: 1200px) {
   .ancientCard {
-    padding: 3rem 6% 4rem 6%; 
+    padding: 3.6rem 3.2rem 5rem;
   }
 
-  .bannerRow {
-    margin-bottom: 0 !important;
+  .sideNavContainer {
+    padding-right: 2.2rem;
   }
 
-  .ancientCard h1,
-  .ancientCard h2 {
-    font-size: 2.2rem !important;
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .ancientCard p,
-  .ancientCard li {
-    font-size: 1.4rem !important; 
-    line-height: 1.7 !important;
+  .contentContainer {
+    padding-left: 3rem;
   }
 }
 
@@ -248,13 +160,19 @@
   }
 
   .ancientCard {
-     padding: 1rem 5% 3rem 5% !important;
+    padding: 2.4rem 2.2rem 4.2rem !important;
   }
 
   .contentContainer {
-    padding: 0 1rem 1rem 1.5rem;
+    padding: 0;
     border-left: none;
-    margin-top: 2.5rem; 
+    margin-top: 2rem;
+  }
+
+  .mobileHidden {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
   }
 }
 
@@ -265,54 +183,12 @@
   }
 
   .ancientCard {
-    padding: 2.5rem 1.5rem 3rem 1.5rem !important; 
+    padding: 2rem 1.6rem 3.6rem !important;
   }
 
   .contentContainer {
-    padding: 1rem;
+    padding: 0;
     border-left: none;
-    margin-top: 0.5rem; 
-  }
-
-  .ancientCard h1,
-  .ancientCard h2 {
-    font-size: 2.5rem !important;
-    margin-bottom: 1.5rem;
-  }
-
-  .ancientCard h3 {
-    font-size: 2.2rem !important;
-    margin-top: 2rem !important;
-    margin-bottom: 1rem !important;
-    text-align: left;
-  }
-
-  .ancientCard p,
-  .ancientCard li {
-    font-size: 1.5rem !important;
-    line-height: 1.6 !important;
-  }
-
-  .ancientCard::before,
-  .ancientCard::after {
-    font-size: 1.5rem;
-  }
-}
-
-.mobileHidden {
-  display: block;
-}
-
-@media (max-width: 991px) {
-  .mobileHidden {
-    display: block; 
-    width: 100%;
-    margin-bottom: 20px;
-  }
-}
-
-@media (max-width: 572px) {
-  .mobileHidden {
-     display: block;
+    margin-top: 1.2rem;
   }
 }

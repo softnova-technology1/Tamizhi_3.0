@@ -14,7 +14,7 @@ import TamilAnimation from '../../TamilzhiLoader.jsx';
 const contentData = {
   tamilagam: {
     tamilContent:
-      'தமிழர் வாழ்ந்த புனித நிலம் — தமிழகம், நம் அடையாளத்தின் மண்!"',
+      'தமிழர் வாழ்ந்த புனித நிலம் — தமிழகம், நம் அடையாளத்தின் மண்!',
     englishContent:
       'The sacred land where Tamils lived — Tamilagam, the soil of our identity!',
     imgUrl:

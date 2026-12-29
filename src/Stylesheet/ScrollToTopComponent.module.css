@@ -1,0 +1,218 @@
+.scrollTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 28px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(18px) scale(0.84);
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
+  filter: drop-shadow(0 10px 22px rgba(18, 8, 3, 0.52));
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Outer slowly spinning dotted brass astrolabe halo */
+.outerHalo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(207, 161, 95, 0.52);
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+/* Live SVG scroll-progress ring */
+.progressSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.progressTrack {
+  fill: none;
+  stroke: rgba(207, 161, 95, 0.24);
+  stroke-width: 2.5;
+}
+
+.progressArc {
+  fill: none;
+  stroke: url(#tamizhiScrollGoldGrad);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+/* Sculpted dark temple-bronze inner medallion */
+.coreDisc {
+  position: relative;
+  z-index: 1;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #5b2e16 0%,
+    #34180a 56%,
+    #1b0b04 100%
+  );
+  border: 1.5px solid rgba(207, 161, 95, 0.72);
+  box-shadow: inset 0 1px 0 rgba(246, 226, 166, 0.42),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Inner fine gold engraved ring */
+.coreDisc::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 208, 134, 0.24);
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+}
+
+/* Hand-crafted Tamil Vel / Temple Spire upward arrow */
+.velArrow {
+  width: 24px;
+  height: 26px;
+  display: block;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+}
+
+/* Hover & Active states */
+.scrollTopBtn:hover {
+  transform: translateY(-5px) scale(1.06);
+  filter: drop-shadow(0 14px 28px rgba(18, 8, 3, 0.58))
+    drop-shadow(0 0 16px rgba(236, 208, 134, 0.45));
+}
+
+.scrollTopBtn:hover .outerHalo {
+  transform: rotate(45deg);
+  border-color: rgba(236, 208, 134, 0.85);
+}
+
+.scrollTopBtn:hover .coreDisc {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #f3dc94 0%,
+    #d4af37 52%,
+    #9f7122 100%
+  );
+  border-color: #3b1c0c;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.72),
+    inset 0 -2px 6px rgba(59, 28, 12, 0.28);
+}
+
+.scrollTopBtn:hover .coreDisc::before {
+  border-color: rgba(59, 28, 12, 0.32);
+}
+
+.scrollTopBtn:hover .velArrow {
+  transform: translateY(-2.5px);
+}
+
+.scrollTopBtn:hover .arrowPath,
+.scrollTopBtn:hover .arrowStem,
+.scrollTopBtn:hover .arrowDiamond {
+  stroke: #1b0c04;
+  fill: #1b0c04;
+}
+
+.arrowPath {
+  fill: #f6e2a6;
+  stroke: #f6e2a6;
+  stroke-width: 0.6;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.arrowStem {
+  stroke: #f6e2a6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.arrowWing {
+  fill: none;
+  stroke: #cfa15f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.scrollTopBtn:hover .arrowWing {
+  stroke: #3b1c0c;
+}
+
+.arrowDiamond {
+  fill: #ecd086;
+  transition: fill 0.3s ease;
+}
+
+.scrollTopBtn:active {
+  transform: translateY(-1px) scale(0.94);
+}
+
+.scrollTopBtn:focus-visible {
+  outline: 2.5px solid #ecd086;
+  outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+  .scrollTopBtn {
+    bottom: 22px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .coreDisc {
+    width: 44px;
+    height: 44px;
+  }
+
+  .velArrow {
+    width: 20px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollTopBtn,
+  .outerHalo,
+  .coreDisc,
+  .velArrow,
+  .progressArc {
+    transition: none !important;
+  }
+}

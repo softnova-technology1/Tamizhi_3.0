@@ -10,6 +10,7 @@ import {
   FaFacebookF,
   FaWhatsapp,
   FaInstagram,
+  FaYoutube,
   FaLinkedin,
 } from 'react-icons/fa';
 // import scrollVideo from '../../image/contactdove.mp4';
@@ -381,11 +382,23 @@ const ContactUs = () => {
               <div className={styles.iconborder3}>
                 <Link
                   className={styles.iconcolor}
-                  to="https://www.instagram.com/softnovatech/"
+                  to="https://www.instagram.com/tamizhi_official_/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
                   <FaInstagram className={styles.iconcolor1} />
+                </Link>
+              </div>
+              <div className={styles.iconborder3}>
+                <Link
+                  className={styles.iconcolor}
+                  to="https://www.youtube.com/@TamizhiBlog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                >
+                  <FaYoutube className={styles.iconcolor1} />
                 </Link>
               </div>
               <div className={styles.iconborder1}>

@@ -3,14 +3,16 @@ import { useOutletContext, useLocation } from 'react-router-dom';
 import { Container, Row, Col } from 'react-bootstrap';
 import classes from '../../../Stylesheet/ContentComponent.module.css';
 import { Context } from '../../../Context/contextApi';
-import { useContext, useState, useEffect } from 'react';
+import { useContext, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ChapterPagination from '../ChapterPagination';
 
 export default function ExcavationComponent() {
-  const [data] = useOutletContext();
+  const [data, nameOfContent] = useOutletContext();
   const { darkmode } = useContext(Context);
   const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
+  const contentTopRef = useRef(null);
 
   const normalize = (s) => (s || '').trim().toLowerCase().replace(/[\s,._-]+/g, '_');
   const genericSections = [
@@ -210,7 +212,7 @@ export default function ExcavationComponent() {
   }
 
   return (
-    <div style={{ position: 'relative', overflow: 'hidden', padding: '1rem 0' }}>
+    <div ref={contentTopRef} style={{ position: 'relative', overflow: 'hidden', padding: '1rem 0' }}>
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '20px' }}>
         <input
           type="text"
@@ -253,6 +255,15 @@ export default function ExcavationComponent() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {searchQuery.trim() === '' && (
+        <ChapterPagination
+          data={data}
+          nameOfContent={nameOfContent}
+          scrollTargetRef={contentTopRef}
+          customNormalize={normalize}
+        />
+      )}
     </div>
   );
 }

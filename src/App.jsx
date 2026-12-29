@@ -245,6 +245,10 @@ export default function App() {
           element: <Podcast />,
         },
         {
+          path: 'blog',
+          element: <Podcast />,
+        },
+        {
           path: '/write',
           element: <WriteContent />,
         },

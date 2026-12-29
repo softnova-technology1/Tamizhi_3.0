@@ -1,228 +1,569 @@
-
+/* ============================================================
+   TAMIZHI SUBCATEGORY (HISTORY & KINGS) — TRADITIONAL HERITAGE
+   Uses bespoke /about-card-bg.jpg Chola lotus parchment frames
+   All variables strictly scoped to .backgroundContainer
+   ============================================================ */
 
 .backgroundContainer {
+  --h-obsidian: #160b05;
+  --h-espresso: #261309;
+  --h-bronze: #3b1c0c;
+  --h-terracotta: #7d2719;
+  --h-gold: #c89b4b;
+  --h-gold-bright: #ecd086;
+  --h-gold-dark: #8c6223;
+  --h-ink: #2b160b;
+  --h-muted: #5a3b28;
+
+  position: relative;
   min-height: 100vh;
   width: 100%;
-  position: relative;
-  background-image: url('https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/sand.webp');
+  background: linear-gradient(
+      180deg,
+      rgba(42, 26, 14, 0.22) 0%,
+      rgba(42, 26, 14, 0.3) 100%
+    ),
+    #e8dcc6 url('/history-page-bg.jpg') no-repeat center top fixed;
   background-size: cover;
-  background-attachment: fixed;
-  background-position: bottom;
-  padding: 80px 0;
-  color: #fff;
+  padding: 44px 16px 96px;
+  color: var(--h-ink);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
   z-index: 1;
 }
 
-.backgroundContainer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  background: rgba(0, 0, 0, 0.05);
+.backgroundContainer * {
+  box-sizing: border-box;
 }
 
+/* Breadcrumb pill (left aligned, matches Category page) */
+.breadcrumbWrapper {
+  display: flex;
+  justify-content: flex-start;
+  max-width: 1200px;
+  margin: 0 auto 22px;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(24, 12, 6, 0.72);
+  border: 1px solid rgba(200, 155, 75, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.crumbLink,
+.crumbLink:link,
+.crumbLink:visited {
+  color: #f5e6c8 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.crumbLink:hover {
+  color: var(--h-gold-bright) !important;
+}
+
+.crumbSep {
+  color: var(--h-gold);
+  display: inline-flex;
+  font-size: 1.45rem;
+}
+
+.crumbCurrent {
+  color: var(--h-gold-bright);
+  font-weight: 700;
+}
+
+/* Title Section */
 .titleWrapper {
   text-align: center;
-  margin-bottom: 60px;
+  max-width: 780px;
+  margin: 0 auto 52px;
   position: relative;
-  padding: 0 20px;
+  padding: 0 16px;
+}
+
+.titleKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(125, 39, 25, 0.08);
+  border: 1px solid rgba(125, 39, 25, 0.28);
+  color: var(--h-terracotta);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
 .mainTitle {
-  padding-top: 100px;
-  font-family: 'Cinzel', serif;
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 6.2vw, 5.4rem);
   font-weight: 700;
-  color: #5d4037;
+  color: var(--h-bronze);
   text-transform: uppercase;
-  letter-spacing: clamp(4px, 2vw, 12px);
+  letter-spacing: 0.16em;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.15;
+  text-shadow: 0 2px 0 rgba(255, 252, 240, 0.85);
 }
 
-.titleDecorativeLine {
-  width: min(200px, 60%);
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #8b4513, transparent);
-  margin: 20px auto;
+.titleTamil {
+  font-family: 'Noto Serif Tamil', Georgia, serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
+.titleOrnament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(280px, 72%);
+  margin: 18px auto 18px;
+}
+
+.ornamentLine {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--h-gold-dark),
+    transparent
+  );
+}
+
+.ornamentDiamond {
+  width: 9px;
+  height: 9px;
+  background: var(--h-terracotta);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(125, 39, 25, 0.28);
+}
+
+.titleSubtitle {
+  font-size: 1.56rem;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--h-muted);
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+/* Heritage Card List */
+.cardsList {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* Premier Architectural Museum-Monograph Card (keeps /history-page-bg.jpg untouched) */
 .historyCard {
-  border-radius: 20px;
-  padding: clamp(20px, 5vw, 60px);
-  margin-bottom: clamp(60px, 10vw, 120px);
   position: relative;
-  border: 1px solid rgba(139, 69, 19, 0.2);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: visible;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
-}
-
-.historyCard::before,
-.historyCard::after {
-  content: '';
-  position: absolute;
-  width: clamp(30px, 8vw, 70px);
-  height: clamp(30px, 8vw, 70px);
-  border: 2px solid #8b4513;
-  z-index: 5;
-  opacity: 0.6;
-}
-
-.historyCard::before {
-  top: -8px;
-  left: -8px;
-  border-right: none;
-  border-bottom: none;
-}
-
-.historyCard::after {
-  bottom: -8px;
-  right: -8px;
-  border-left: none;
-  border-top: none;
-}
-
-.historyCard:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
-  border-color: rgba(139, 69, 19, 0.5);
+  padding: 20px 0;
+  will-change: transform, opacity;
 }
 
 .cardInner {
   position: relative;
-  z-index: 2;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
-  gap: clamp(20px, 5vw, 60px);
 }
 
+.evenRow {
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.evenRow .cardContent {
+  order: 2;
+  padding: 50px 52px 50px 76px;
+  border-left: none;
+  border-right: 3px solid var(--h-gold);
+}
+
+.evenRow .imageWrapper {
+  order: 1;
+  margin-left: 0;
+  margin-right: -46px;
+}
+
+.evenRow .watermarkNum {
+  right: auto;
+  left: 42px;
+}
+
+/* Clean Porcelain-Ivory Editorial Panel */
 .cardContent {
-  flex: 1.2;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 50px 76px 50px 52px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fffefb 0%, #f9f2e4 100%);
+  border: 1px solid rgba(140, 98, 35, 0.22);
+  border-left: 3px solid var(--h-gold);
+  box-shadow: 0 4px 14px rgba(45, 22, 10, 0.05),
+    0 22px 48px rgba(45, 22, 10, 0.09);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.historyCard:hover .cardContent {
+  transform: translateY(-5px);
+  border-color: rgba(200, 155, 75, 0.55);
+  border-left-color: var(--h-terracotta);
+  box-shadow: 0 10px 24px rgba(45, 22, 10, 0.08),
+    0 30px 60px rgba(45, 22, 10, 0.14);
+}
+
+.historyCard:hover .evenRow .cardContent {
+  border-left-color: rgba(200, 155, 75, 0.55);
+  border-right-color: var(--h-terracotta);
+}
+
+/* Faint oversized Tamil numeral watermark */
+.watermarkNum {
+  position: absolute;
+  top: 10px;
+  right: 54px;
+  font-family: 'Noto Serif Tamil', Georgia, serif;
+  font-size: 9.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--h-bronze);
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+}
+
+.chapterMetaRow {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.chapterSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #8b2b1a 0%, #58190e 100%);
+  border: 1px solid var(--h-gold);
+  color: var(--h-gold-bright);
+  font-family: 'Noto Serif Tamil', Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+.chapterLabel {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--h-terracotta);
 }
 
 .cardTitle {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.8rem, 4vw, 3.2rem);
-  color: #3e2723;
-  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 3.6vw, 3.3rem);
+  color: var(--h-espresso);
+  margin: 0;
   font-weight: 700;
-  letter-spacing: 1px;
+  line-height: 1.18;
+  letter-spacing: 0.015em;
+}
+
+.cardTitleTamil {
+  font-family: 'Noto Serif Tamil', Georgia, serif;
+  letter-spacing: 0;
+}
+
+.cardRule {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 2px;
+  border-radius: 999px;
+  margin: 14px 0 18px;
+  background: linear-gradient(90deg, var(--h-terracotta), var(--h-gold));
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.historyCard:hover .cardRule {
+  width: 86px;
 }
 
 .cardDesc {
-  font-family: 'EB Garamond', serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  line-height: 1.6;
-  color: #2c1810;
+  position: relative;
+  z-index: 2;
+  font-size: 1.44rem;
+  line-height: 1.78;
+  color: #42291a;
   text-align: left;
-  margin-bottom: 30px;
-  font-weight: 500;
+  margin: 0 0 28px;
+  font-weight: 450;
 }
 
-:global(html[lang="ta"]) .cardDesc {
-  text-align: left;
-}
-
-.imageWrapper {
-  flex: 0.8;
+/* Signature Tamizhi Royal Temple-Bronze → Gold Shimmer Button */
+.seeMoreBtn,
+.seeMoreBtn:link,
+.seeMoreBtn:visited {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(139, 69, 19, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--h-gold);
+  outline: 1px solid rgba(200, 155, 75, 0.25);
+  outline-offset: 2px;
+  background: linear-gradient(180deg, #4e2a13 0%, #2d1508 48%, #180a03 100%);
+  color: #f7e4b2 !important;
+  text-decoration: none !important;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 22px rgba(24, 11, 5, 0.34),
+    inset 0 1px 0 rgba(247, 228, 178, 0.32);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    color 0.26s ease,
+    border-color 0.26s ease;
+}
+
+.seeMoreBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent,
+    rgba(255, 248, 224, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.seeMoreBtn:hover {
+  background: linear-gradient(
+    135deg,
+    #f3dc94 0%,
+    #d4af37 52%,
+    #a87b29 100%
+  );
+  border-color: #3b1c0c;
+  color: #1b0c04 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(24, 11, 5, 0.4),
+    0 0 18px rgba(212, 175, 55, 0.42);
+}
+
+.seeMoreBtn:hover::before {
+  left: 145%;
+}
+
+.btnIconWrap {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(236, 208, 134, 0.18);
+  border: 1px solid rgba(236, 208, 134, 0.56);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.26s ease,
+    border-color 0.26s ease;
+}
+
+.seeMoreBtn:hover .btnIconWrap {
+  transform: translateX(4px);
+  background: rgba(27, 12, 4, 0.14);
+  border-color: rgba(27, 12, 4, 0.42);
+}
+
+.seeMoreBtn:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+/* Elevated Overlapping Editorial Photograph */
+.imageWrapper {
+  position: relative;
+  z-index: 3;
+  margin-left: -46px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 155, 75, 0.45);
+  box-shadow: 0 24px 52px rgba(28, 13, 6, 0.24),
+    0 6px 18px rgba(28, 13, 6, 0.12);
+  background: var(--h-obsidian);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.historyCard:hover .imageWrapper {
+  transform: translateY(-7px);
+  box-shadow: 0 32px 64px rgba(28, 13, 6, 0.3),
+    0 10px 24px rgba(140, 98, 35, 0.18);
+}
+
+.imageInner {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--h-obsidian);
 }
 
 .cardImage {
   width: 100%;
-  aspect-ratio: 4/3;
-  height: auto;
-  max-height: 500px;
+  height: 100%;
   object-fit: cover;
-  transition: transform 1s ease;
+  display: block;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .historyCard:hover .cardImage {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
-.seeMoreBtn {
-  background: #5d4037;
-  color: #f7ef8a;
-  border: 1px solid #3e2723;
-  padding: clamp(10px, 2vw, 15px) clamp(20px, 4vw, 40px);
-  font-family: 'Cinzel', serif;
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.seeMoreBtn:hover {
-  background: #3e2723;
-  color: #fff;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-}
-
-@media (max-width: 1100px) {
-  .cardInner, .cardInner.evenRow {
-    flex-direction: column !important;
-    text-align: center;
-  }
-  
-  .cardDesc {
-    text-align: center;
-  }
-
-  .imageWrapper {
-    width: 100%;
-    order: -1; 
-  }
-
-  .cardImage {
-    aspect-ratio: 16/9;
-  }
-}
-
-@media (max-width: 768px) {
-  .backgroundContainer {
-    padding-top: 100px;
-  }
-  
+/* ============================================================
+   RESPONSIVE LAYOUT
+   ============================================================ */
+@media (max-width: 1024px) {
   .historyCard {
-    margin-bottom: 50px;
+    padding: 0;
   }
 
-  .mainTitle {
-    padding-top: 60px;
-  }
-}
-
-@media (max-width: 480px) {
-  .backgroundContainer {
-    padding: 60px 10px;
+  .cardInner,
+  .evenRow {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .historyCard::before,
-  .historyCard::after {
-    width: 25px;
-    height: 25px;
+  .imageWrapper,
+  .evenRow .imageWrapper {
+    order: 1;
+    margin: 0 24px -32px;
   }
-  
-  .cardTitle {
-    margin-bottom: 15px;
+
+  .imageInner {
+    aspect-ratio: 16 / 10;
   }
-  
+
+  .cardContent,
+  .evenRow .cardContent {
+    order: 2;
+    padding: 58px 34px 36px;
+    text-align: center;
+    border-left: 1px solid rgba(140, 98, 35, 0.22);
+    border-right: 1px solid rgba(140, 98, 35, 0.22);
+    border-bottom: 3px solid var(--h-gold);
+  }
+
+  .watermarkNum,
+  .evenRow .watermarkNum {
+    top: 26px;
+    right: 22px;
+    left: auto;
+    font-size: 6.5rem;
+  }
+
+  .chapterMetaRow {
+    justify-content: center;
+  }
+
+  .cardRule {
+    margin: 14px auto 18px;
+  }
+
   .cardDesc {
-    margin-bottom: 25px;
+    text-align: center;
   }
 }
 
+@media (max-width: 680px) {
+  .backgroundContainer {
+    background-attachment: scroll;
+    padding: 32px 12px 68px;
+  }
+
+  .titleWrapper {
+    margin-bottom: 36px;
+  }
+
+  .cardsList {
+    gap: 36px;
+  }
+
+  .imageWrapper,
+  .evenRow .imageWrapper {
+    margin: 0 14px -26px;
+    border-radius: 14px;
+  }
+
+  .cardContent,
+  .evenRow .cardContent {
+    padding: 46px 22px 30px;
+    border-radius: 14px;
+  }
+
+  .cardDesc {
+    font-size: 1.38rem;
+  }
+
+  .seeMoreBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardContent,
+  .imageWrapper,
+  .cardRule,
+  .cardImage,
+  .seeMoreBtn,
+  .seeMoreBtn::before,
+  .btnIconWrap {
+    transition: none !important;
+  }
+
+  .seeMoreBtn::before {
+    display: none;
+  }
+}

@@ -2,8 +2,11 @@ import styles from '../../Stylesheet/Category.module.css';
 import { Link } from 'react-router-dom';
 import { Container, Row, Col } from 'react-bootstrap';
 import { MdKeyboardDoubleArrowRight } from 'react-icons/md';
+import { ArrowRight } from 'lucide-react';
 import { useContext } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Context } from '../../Context/contextApi';
+
 const cardsData = [
   {
     id: 1,
@@ -158,29 +161,100 @@ const cardsData = [
   },
 ];
 
+const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+
 export default function Category() {
   const { language } = useContext(Context);
+  const shouldReduceMotion = useReducedMotion();
+  const isEnglish = language === 'en';
+
+  const getRevealProps = (delay = 0, yOffset = 28, scaleFrom = 0.96) => {
+    if (shouldReduceMotion) {
+      return {};
+    }
+    return {
+      initial: { opacity: 0, y: yOffset, scale: scaleFrom },
+      whileInView: { opacity: 1, y: 0, scale: 1 },
+      viewport: { once: true, amount: 0.12 },
+      transition: { duration: 0.65, delay, ease: SMOOTH_EASE },
+    };
+  };
+
   return (
-    <>
-      <div className={styles.wrapper} style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.39)), url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/image.webp")`, backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
-        <div className={styles.breadcrumb}>
-          <Link to="/" style={{ color: 'white' }}>
-            <span className={styles.home}>Home</span>
+    <div
+      className={styles.wrapper}
+      style={{
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.39)), url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/image.webp")`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed',
+      }}
+    >
+      <motion.div
+        className={styles.breadcrumbWrapper}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: SMOOTH_EASE }}
+      >
+        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+          <Link to="/" className={styles.breadcrumbLink}>
+            <span>{isEnglish ? 'Home' : 'முகப்பு'}</span>
           </Link>
-          <MdKeyboardDoubleArrowRight />
-          <span className={styles.current}>Category</span>
-        </div>
-        <div className={styles.titleSection}>
-         
-          <img src={"https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/cats.png"} alt="category" className={styles.categoryTitleImg} />
-        </div>
-        <Container style={{ maxWidth: '100%', width: '100%' }}>
-          <Row>
-            <Col xs={12} sm={12} md={12}>
-              <div className={styles.gridContainer}>
-                {cardsData.map((card) => (
-                  <div
-                    key={card.id}
+          <MdKeyboardDoubleArrowRight
+            className={styles.breadcrumbSeparator}
+            aria-hidden="true"
+          />
+          <span className={styles.current} aria-current="page">
+            {isEnglish ? 'Category' : 'வகைகள்'}
+          </span>
+        </nav>
+      </motion.div>
+
+      <div className={styles.titleSection}>
+        <motion.img
+          src="https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/cats.png"
+          alt={isEnglish ? 'Category' : 'வகைகள்'}
+          className={styles.categoryTitleImg}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: SMOOTH_EASE }}
+        />
+
+        <motion.div
+          className={styles.titleOrnament}
+          aria-hidden="true"
+          initial={shouldReduceMotion ? false : { opacity: 0, scaleX: 0.4 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ duration: 0.65, delay: 0.2, ease: SMOOTH_EASE }}
+        >
+          <span className={styles.ornamentLine} />
+          <span className={styles.ornamentDiamond} />
+          <span className={styles.ornamentLine} />
+        </motion.div>
+
+        <motion.p
+          className={styles.subtitle}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.28, ease: SMOOTH_EASE }}
+        >
+          {isEnglish
+            ? 'Explore the timeless pillars of Tamil civilization, literature, architecture, and living heritage.'
+            : 'தமிழ் நாகரிகம், இலக்கியம், கட்டிடக்கலை மற்றும் உயிர்ப்பான பாரம்பரியத்தின் காலத்தால் அழியாத பிரிவுகளை ஆராயுங்கள்.'}
+        </motion.p>
+      </div>
+
+      <Container style={{ maxWidth: '100%', width: '100%', padding: 0 }}>
+        <Row style={{ margin: 0 }}>
+          <Col xs={12} style={{ padding: 0 }}>
+            <div className={styles.gridContainer}>
+              {cardsData.map((card, index) => (
+                <motion.div
+                  key={card.id}
+                  className={styles.cardSlot}
+                  {...getRevealProps((index % 3) * 0.09)}
+                >
+                  <article
                     className={styles.card}
                     style={{
                       backgroundImage: `url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/parchment_card.webp")`,
@@ -190,44 +264,54 @@ export default function Category() {
                     }}
                   >
                     <div className={styles.imgBox}>
-                      <img src={card.image} alt={card.tamiltitle} className={styles.cardContentImage} />
+                      <div className={styles.imageFrame}>
+                        <img
+                          src={card.image}
+                          alt={isEnglish ? card.tamiltitle : card.englishtitle}
+                          className={styles.cardContentImage}
+                          loading={index < 3 ? 'eager' : 'lazy'}
+                        />
+                      </div>
+
                       <div className={styles.content}>
-                        <h5 className={styles.imgTitle}>
-                          {language === 'en' ? (
-                            <b>{card.tamiltitle.toUpperCase()}</b>
-                          ) : (
-                            <b style={{ fontSize: '2.2rem' }}>
-                              {card.englishtitle}
-                            </b>
-                          )}
-                        </h5>
-                        {language === 'en' ? (
-                          <p className={styles.description}>
-                            {card.englishcontent}
-                          </p>
-                        ) : (
-                          <p className={styles.description}>
-                            {card.tamilcontent}
-                          </p>
-                        )}
+                        <h2
+                          className={`${styles.imgTitle} ${
+                            !isEnglish ? styles.imgTitleTamil : ''
+                          }`}
+                        >
+                          {isEnglish
+                            ? card.tamiltitle.toUpperCase()
+                            : card.englishtitle}
+                        </h2>
+
+                        <p className={styles.description}>
+                          {isEnglish ? card.englishcontent : card.tamilcontent}
+                        </p>
+
                         <div className={styles.buttonContainer}>
-                          <Link to={card.link} className={styles.viewMoreBtn}>
-                            {language === 'en' ? (
-                              <b>{card.taread}</b>
-                            ) : (
-                              <b>{card.enread}</b>
-                            )}
+                          <Link
+                            to={card.link}
+                            className={`${styles.viewMoreBtn} ${
+                              !isEnglish ? styles.viewMoreBtnTamil : ''
+                            }`}
+                          >
+                            <span className={styles.btnLabel}>
+                              {isEnglish ? card.taread : card.enread}
+                            </span>
+                            <span className={styles.btnIconWrap} aria-hidden="true">
+                              <ArrowRight size={14} strokeWidth={2.5} />
+                            </span>
                           </Link>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </div>
-    </>
+                  </article>
+                </motion.div>
+              ))}
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </div>
   );
 }

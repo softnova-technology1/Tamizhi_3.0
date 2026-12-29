@@ -48,7 +48,6 @@
           }
         ]
       },
-
       {
         "subHeading": "Excavations and Research at Attirampakkam",
         "data": [
@@ -82,40 +81,40 @@
         "subHeading": "Key Discoveries and Contributions",
         "data": [
           {
-            "title": "Stratigraphic Sequence :",
+            "title": "Stratigraphic Sequence",
             "description": [
               "A detailed stratigraphic sequence revealed distinct Acheulian and Middle Palaeolithic occupation levels, showcasing the site's long ",
               " history of human activity."
             ]
           },
           {
-            "title": "New Acheulian Horizon :",
+            "title": "New Acheulian Horizon",
             "description": [
               "A previously unknown Acheulian horizon was discovered in deeply buried deposits, expanding knowledge of prehistoric settlements."
             ]
           },
           {
-            "title": "Oldest Acheulian in India :",
+            "title": "Oldest Acheulian in India",
             "description": [
               "The site yielded the oldest Acheulian tools in India, dated between 1 and 1.7 million years ago, providing critical evidence for the ",
               " migration of Homo erectus across Asia."
             ]
           },
           {
-            "title": "Stone Tool Analysis :",
+            "title": "Stone Tool Analysis",
             "description": [
               "Comprehensive studies on tool-making techniques, typology, and technology offered new insights into prehistoric tool use and ",
               " hominin innovation."
             ]
           },
           {
-            "title": "Experimental Studies :",
+            "title": "Experimental Studies",
             "description": [
               "Experiments on tool manufacturing and microwear analysis illuminated the functional aspects of stone tools."
             ]
           },
           {
-            "title": "Palaeomonsoons and Vegetation :",
+            "title": "Palaeomonsoons and Vegetation",
             "description": [
               "Sediment studies revealed patterns of palaeomonsoons, while phytolith and pollen analysis provided insights into past vegetation and environmental conditions."
             ]
@@ -134,7 +133,7 @@
           {
             "title": "Technology",
             "description": [
-              "The tools were made using the Levallois technique, which is different from     the older Acheulean technology found at the site. "
+              "The tools were made using the Levallois technique, which is different from the older Acheulean technology found at the site. "
             ]
           },
           {
@@ -235,7 +234,6 @@
           }
         ]
       },
-
       {
         "subHeading": "Arikamedu: The Lost Roman Trading Port Of India",
         "data": [
@@ -278,7 +276,6 @@
       },
       {
         "subHeading": "ARIKAIMEDU DETAILS",
-
         "data": [
           {
             "title": "ARIKAIMEDU DETAILS",
@@ -331,7 +328,9 @@
         "data": [
           {
             "title": "Location",
-            "description": ["Arikamedu is situated in Pondicherry, India."]
+            "description": [
+              "Arikamedu is situated in Pondicherry, India."
+            ]
           },
           {
             "title": "History",
@@ -373,7 +372,6 @@
               }
             ]
           },
-
           {
             "title": "Conclusion",
             "description": [
@@ -382,7 +380,6 @@
           }
         ]
       },
-
       {
         "subHeading": "Keezhadi",
         "data": [

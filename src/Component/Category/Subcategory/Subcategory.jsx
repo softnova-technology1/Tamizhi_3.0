@@ -1,13 +1,22 @@
 import { Container, Row, Col } from 'react-bootstrap';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
 import classes from '../../../Stylesheet/King.module.css';
 import historyStyles from '../../../Stylesheet/HistoryRedesign.module.css';
 import { useParams, Link } from 'react-router-dom';
-import { useContext, useEffect, useState, useRef } from 'react';
+import { useContext, useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { MdKeyboardDoubleArrowRight } from 'react-icons/md';
 import { Context } from '../../../Context/contextApi';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const TAMIL_NUMERALS = ['௧', '௨', '௩', '௪', '௫'];
 
 const jsonSet = {
   history: [
@@ -109,127 +118,218 @@ const jsonSet = {
 function Subcategory() {
   const name = useParams().value;
   const { language } = useContext(Context);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const cardsRef = useRef([]);
+  const isEnglish = language === 'en';
+  const containerRef = useRef(null);
 
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
+  useGSAP(
+    () => {
+      if (name !== 'history' && name !== 'kings') return;
+      const mm = gsap.matchMedia();
 
-  useEffect(() => {
-    if (isLoaded && (name === 'history' || name === 'kings')) {
-      cardsRef.current.forEach((card, index) => {
-        if (card) {
-          gsap.fromTo(
-            card,
-            {
-              opacity: 0,
-              y: 100,
-              scale: 0.9,
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('[data-sub="header"]', {
+          opacity: 0,
+          y: -22,
+          duration: 0.75,
+          ease: 'power3.out',
+        });
+
+        const cards = gsap.utils.toArray('[data-sub-card]');
+        cards.forEach((card) => {
+          gsap.from(card, {
+            opacity: 0,
+            y: 44,
+            scale: 0.97,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              once: true,
             },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 85%',
-                end: 'top 50%',
-                toggleActions: 'play none none reverse',
-              },
-            }
-          );
-        }
+          });
+        });
       });
 
-      gsap.fromTo(
-        '.subcategory-main-title',
-        { opacity: 0, y: -50 },
-        { opacity: 1, y: 0, duration: 1.5, ease: 'back.out(1.7)' }
-      );
-    }
-  }, [isLoaded, name]);
+      ScrollTrigger.refresh();
+      return () => mm.revert();
+    },
+    { scope: containerRef, dependencies: [name, language] },
+  );
 
   const tamilHead = name
-    ? language !== 'en' && name.toLowerCase() === 'history'
+    ? !isEnglish && name.toLowerCase() === 'history'
       ? 'வரலாறு'
       : 'அரசர்கள்'
     : '';
 
   if (name === 'history' || name === 'kings') {
-    return (
-      <>
-        <div className={historyStyles.backgroundContainer}>
-          <Container>
-            <div className={historyStyles.titleWrapper}>
-              <h1 className={`${historyStyles.mainTitle} subcategory-main-title`}>
-                {language === 'en' ? name.toUpperCase() : tamilHead}
-              </h1>
-              <div className={historyStyles.titleDecorativeLine}></div>
-            </div>
+    const isHistory = name === 'history';
+    const kickerText = isHistory
+      ? isEnglish
+        ? 'Tamil Chronicles · வரலாறு'
+        : 'தமிழ் வரலாற்று ஆவணம்'
+      : isEnglish
+        ? 'Royal Dynasties · மூவேந்தர்'
+        : 'தமிழ் அரச வம்சங்கள்';
+    const subtitleText = isHistory
+      ? isEnglish
+        ? 'Journey through the land, people, classical language, and earliest scripts of ancient Tamilagam.'
+        : 'தமிழகம், தமிழர், தமிழ் மொழி மற்றும் தமிழ்-பிராமி எழுத்துகளின் தொன்மையான பயணத்தை ஆராயுங்கள்.'
+      : isEnglish
+        ? 'Explore the great Tamil empires — Chola, Chera, Pandyan, Kalabhra, and Pallava dynasties.'
+        : 'சோழர், சேரர், பாண்டியர், களப்பிரர் மற்றும் பல்லவப் பேரரசுகளின் பெருமையை அறிந்து கொள்ளுங்கள்.';
 
-            {jsonSet[name].map((item, index) => (
-              <div
-                key={index}
+    return (
+      <div
+        ref={containerRef}
+        className={historyStyles.backgroundContainer}
+      >
+        <div className={historyStyles.breadcrumbWrapper}>
+          <nav className={historyStyles.breadcrumb} aria-label="Breadcrumb">
+            <Link to="/" className={historyStyles.crumbLink}>
+              {isEnglish ? 'Home' : 'முகப்பு'}
+            </Link>
+            <span className={historyStyles.crumbSep} aria-hidden="true">
+              <MdKeyboardDoubleArrowRight />
+            </span>
+            <Link to="/category" className={historyStyles.crumbLink}>
+              {isEnglish ? 'Category' : 'வகைகள்'}
+            </Link>
+            <span className={historyStyles.crumbSep} aria-hidden="true">
+              <MdKeyboardDoubleArrowRight />
+            </span>
+            <span className={historyStyles.crumbCurrent} aria-current="page">
+              {isEnglish ? name.charAt(0).toUpperCase() + name.slice(1) : tamilHead}
+            </span>
+          </nav>
+        </div>
+
+        <header className={historyStyles.titleWrapper} data-sub="header">
+          <div className={historyStyles.titleKicker}>
+            <span>❖</span>
+            <span>{kickerText}</span>
+            <span>❖</span>
+          </div>
+          <h1
+            className={`${historyStyles.mainTitle} ${
+              !isEnglish ? historyStyles.titleTamil : ''
+            }`}
+          >
+            {isEnglish ? name.toUpperCase() : tamilHead}
+          </h1>
+          <div className={historyStyles.titleOrnament} aria-hidden="true">
+            <span className={historyStyles.ornamentLine} />
+            <span className={historyStyles.ornamentDiamond} />
+            <span className={historyStyles.ornamentLine} />
+          </div>
+          <p className={historyStyles.titleSubtitle}>{subtitleText}</p>
+        </header>
+
+        <div className={historyStyles.cardsList}>
+          {jsonSet[name].map((item, index) => {
+            const numeral = TAMIL_NUMERALS[index] || String(index + 1);
+            return (
+              <article
+                key={item.link}
                 className={historyStyles.historyCard}
-                ref={(el) => (cardsRef.current[index] = el)}
+                data-sub-card
               >
                 <div
                   className={`${historyStyles.cardInner} ${
                     index % 2 === 1 ? historyStyles.evenRow : ''
                   }`}
-                  style={{ flexDirection: index % 2 === 1 ? 'row-reverse' : 'row' }}
                 >
                   <div className={historyStyles.cardContent}>
-                    <h2 className={historyStyles.cardTitle}>
-                      {language === 'en' ? item.enname : item.taname}
+                    <span
+                      className={historyStyles.watermarkNum}
+                      aria-hidden="true"
+                    >
+                      {numeral}
+                    </span>
+
+                    <div className={historyStyles.chapterMetaRow}>
+                      <span
+                        className={historyStyles.chapterSeal}
+                        aria-hidden="true"
+                      >
+                        {numeral}
+                      </span>
+                      <span className={historyStyles.chapterLabel}>
+                        {isHistory
+                          ? isEnglish
+                            ? `Chapter ${index + 1} · Heritage`
+                            : `அத்தியாயம் ${numeral} · மரபு`
+                          : isEnglish
+                            ? `Dynasty ${index + 1} · Kingdom`
+                            : `வம்சம் ${numeral} · அரசாட்சி`}
+                      </span>
+                    </div>
+
+                    <h2
+                      className={`${historyStyles.cardTitle} ${
+                        !isEnglish ? historyStyles.cardTitleTamil : ''
+                      }`}
+                    >
+                      {isEnglish ? item.enname : item.taname}
                     </h2>
+
+                    <div className={historyStyles.cardRule} aria-hidden="true" />
+
                     <p className={historyStyles.cardDesc}>
-                      {language === 'en' ? item.endescription : item.tadescription}
+                      {isEnglish ? item.endescription : item.tadescription}
                     </p>
-                    <Link to={item.link}>
-                      <button className={historyStyles.seeMoreBtn}>
-                        {language === 'en' ? 'Explore Legacy' : 'மேலும் அறிய'}
-                      </button>
+
+                    <Link to={item.link} className={historyStyles.seeMoreBtn}>
+                      <span>
+                        {isEnglish ? 'Explore Legacy' : 'மேலும் அறிய'}
+                      </span>
+                      <span
+                        className={historyStyles.btnIconWrap}
+                        aria-hidden="true"
+                      >
+                        <ArrowRight size={14} strokeWidth={2.5} />
+                      </span>
                     </Link>
                   </div>
+
                   <div className={historyStyles.imageWrapper}>
-                    <img
-                      src={item.image}
-                      className={historyStyles.cardImage}
-                      alt={item.enname}
-                    />
+                    <div className={historyStyles.imageInner}>
+                      <img
+                        src={item.image}
+                        className={historyStyles.cardImage}
+                        alt={isEnglish ? item.enname : item.taname}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </Container>
+              </article>
+            );
+          })}
         </div>
-      </>
+      </div>
     );
   }
 
   return (
     <>
-      {show && <TamilAnimation show={setShow} />}
       <div className={classes.background}>
         <Container className={classes.kingtop1}>
           <h1 className="text-center mb-5">
-            {language === 'en' ? name : tamilHead}
+            {isEnglish ? name : tamilHead}
           </h1>
-          {jsonSet[name].map((item, index) => (
+          {jsonSet[name]?.map((item, index) => (
             <Row key={index} className="align-items-center mb-5">
               {index % 2 === 0 ? (
                 <>
                   <Col md={6}>
                     <div>
                       <h4 className={classes.Kingheight}>
-                        <b>{language === 'en' ? item.enname : item.taname}</b>
+                        <b>{isEnglish ? item.enname : item.taname}</b>
                       </h4>
                       <p className={classes.kingdesc}>
-                        {language === 'en' ? item.endescription : item.tadescription}
+                        {isEnglish ? item.endescription : item.tadescription}
                       </p>
                       <Link to={item.link}>
                         <button
@@ -262,10 +362,10 @@ function Subcategory() {
                   <Col md={6}>
                     <div>
                       <h4 className={classes.Kingheight}>
-                        <b>{language === 'en' ? item.enname : item.taname}</b>
+                        <b>{isEnglish ? item.enname : item.taname}</b>
                       </h4>
                       <p className={classes.kingdesc}>
-                        {language === 'en' ? item.endescription : item.tadescription}
+                        {isEnglish ? item.endescription : item.tadescription}
                       </p>
                       <Link to={item.link}>
                         <button

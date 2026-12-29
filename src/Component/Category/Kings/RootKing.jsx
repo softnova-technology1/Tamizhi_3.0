@@ -13,13 +13,13 @@ import classes from '../../../Stylesheet/RootBooks.module.css';
 const contentData = {
   chola: {
     tamilContent:
-      'சோழனின் செருப்பில் நிலம் நடுங்கியது – சீரழியாத சாம்ராஜ்யம்!"',
+      'சோழனின் காலடியில் நிலம் நடுங்கியது – சீரழியாத சாம்ராஜ்யம்!',
     englishContent:
       'The land trembled beneath Chola’s feet – an empire that knew no fall!',
     imgUrl: 'https://tamizhiv2.s3.eu-north-1.amazonaws.com/chola-head.png',
   },
   chera: {
-    tamilContent: 'வணிகமும் வீரமும் சேரநாட்டின் நிழலில் நிழன்றது!',
+    tamilContent: 'வணிகமும் வீரமும் சேரநாட்டின் நிழலில் தழைத்தது!',
     englishContent: 'Trade and valor thrived in the shade of Chera land!',
     imgUrl: 'https://tamizhiv2.s3.eu-north-1.amazonaws.com/head-2.jpg',
   },
