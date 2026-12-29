@@ -154,15 +154,23 @@ export default function ScrollLoginModal({ isOpen, onClose }) {
                         scaleY: [1, 1.18, 1.12],
                         rotate: [0, -4, 2, 0],
                       }
-                    : { opacity: 1, y: 0, scaleY: 1, rotate: 0 }
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        scaleY: 1,
+                        rotate: [0, -1.8, 1.4, 0],
+                      }
                 }
                 transition={
                   isPulling
                     ? { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
-                    : { delay: 0.55, duration: 0.25 }
+                    : {
+                        opacity: { delay: 0.55, duration: 0.25 },
+                        rotate: { delay: 1.1, duration: 3.4, repeat: Infinity, ease: 'easeInOut' },
+                      }
                 }
               >
-                <span className={styles.threadHint}>Pull thread to close</span>
+                <span className={styles.threadHint}>மூட நூலை இழுக்கவும்</span>
               </motion.button>
             )}
           </motion.div>

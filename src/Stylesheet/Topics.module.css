@@ -7,11 +7,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 3rem;
+    margin-bottom: var(--section-header-gap);
+}
+
+@media (max-width: 768px) {
+    .topicsSection {
+        padding: 6.4rem 0;
+    }
 }
 
 .title {
-    font-size: 3.5rem;
+    font-size: var(--fs-title);
+    line-height: var(--lh-title);
     font-weight: 800;
     text-transform: uppercase;
 }
@@ -131,7 +138,8 @@
 }
 
 .cardTitle {
-    font-size: 2.2rem;
+    font-size: var(--fs-card-title);
+    line-height: var(--lh-card-title);
     font-weight: 800;
     text-transform: uppercase;
     color: #ffffff;
@@ -140,8 +148,8 @@
 }
 
 .cardDesc {
-    font-size: 1.35rem;
-    line-height: 1.55;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
     color: #f5ebe0;
     margin: 0 0 1.4rem 0;
     display: -webkit-box;

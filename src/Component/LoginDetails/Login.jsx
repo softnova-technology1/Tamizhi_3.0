@@ -183,11 +183,16 @@ export default function Login({ homePage, handleModal }) {
       <Container style={{ opacity: loading ? '0.3' : '', padding: homePage ? '0' : '' }}>
         {!homePage && <h1 className={log.welcome}>Welcome Back!</h1>}
         {homePage && (
-          <div className={log.scrollHeader}>
+          <div className={log.manuscriptHeader}>
             <h3 className={log.welcomeHome}>Welcome Back!</h3>
-            <div className={log.scrollOrnament}>
+            <p className={log.scrollSubtitle}>Enter the Tamizhi Archives</p>
+            <div className={log.scrollOrnament} aria-hidden="true">
               <span />
-              <i>✦</i>
+              <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+                <path d="M8 0L10.5 5L8 10L5.5 5L8 0Z" fill="#9b6428" />
+                <circle cx="2" cy="5" r="1.2" fill="#cfa15f" />
+                <circle cx="14" cy="5" r="1.2" fill="#cfa15f" />
+              </svg>
               <span />
             </div>
           </div>
@@ -199,7 +204,7 @@ export default function Login({ homePage, handleModal }) {
             md={!homePage ? 6 : 12}
             className={!homePage ? log.forms : log.formsModal}
           >
-            <div className={log.contains}>
+            <div className={`${log.contains} ${homePage ? log.manuscriptFrame : ''}`}>
               <ReactRouterForm
                 method="POST"
                 onSubmit={(event) => {
@@ -215,39 +220,52 @@ export default function Login({ homePage, handleModal }) {
                   </p>
                 )}
 
-                <div className={homePage ? log.inputGroup : ''}>
-                  {homePage && <Mail size={16} className={log.inputIcon} />}
-                  <Form.Control
-                    size="sm"
-                    type="text"
-                    list="autocompleteOff"
-                    autoComplete="nope"
-                    required
-                    value={fieldValue.emailOrphone}
-                    name="emailOrphone"
-                    placeholder="Email Address"
-                    className={`${log.input} ${homePage ? log.inputModal : ''}`}
-                    onChange={(event) =>
-                      handleChange('emailOrphone', event.target.value)
-                    }
-                  />
+                <div className={homePage ? log.olaiField : ''}>
+                  {homePage && (
+                    <span className={log.olaiEyelet} aria-hidden="true">
+                      <Mail size={14} className={log.inputIcon} />
+                    </span>
+                  )}
+                  <div className={homePage ? log.olaiInputStack : ''}>
+                    {homePage && <label className={log.olaiLabel}>Email Address</label>}
+                    <Form.Control
+                      size="sm"
+                      type="text"
+                      list="autocompleteOff"
+                      autoComplete="nope"
+                      required
+                      value={fieldValue.emailOrphone}
+                      name="emailOrphone"
+                      placeholder={homePage ? 'you@tamizhi.org' : 'Email Address'}
+                      className={homePage ? log.inputModal : log.input}
+                      onChange={(event) =>
+                        handleChange('emailOrphone', event.target.value)
+                      }
+                    />
+                  </div>
                 </div>
-                <div className={homePage ? log.inputGroup : ''}>
-                  {homePage && <Lock size={16} className={log.inputIcon} />}
-                  <Form.Control
-                    size="sm"
-                    type={`${fieldValue.showPassword ? 'text' : 'password'}`}
-                    list="autocompleteOff"
-                    value={fieldValue.password}
-                    autoComplete="nope"
-                    required
-                    placeholder="Enter Password"
-                    style={{ marginTop: homePage ? '12px' : '' }}
-                    className={`${log.inputpass} ${homePage ? log.inputModal : ''}`}
-                    onChange={(event) =>
-                      handleChange('password', event.target.value)
-                    }
-                  />
+                <div className={homePage ? `${log.olaiField} ${log.olaiFieldSecond}` : ''}>
+                  {homePage && (
+                    <span className={log.olaiEyelet} aria-hidden="true">
+                      <Lock size={14} className={log.inputIcon} />
+                    </span>
+                  )}
+                  <div className={homePage ? log.olaiInputStack : ''}>
+                    {homePage && <label className={log.olaiLabel}>Password</label>}
+                    <Form.Control
+                      size="sm"
+                      type={`${fieldValue.showPassword ? 'text' : 'password'}`}
+                      list="autocompleteOff"
+                      value={fieldValue.password}
+                      autoComplete="nope"
+                      required
+                      placeholder={homePage ? '••••••••' : 'Enter Password'}
+                      className={homePage ? log.inputModal : log.inputpass}
+                      onChange={(event) =>
+                        handleChange('password', event.target.value)
+                      }
+                    />
+                  </div>
                   {homePage && (
                     <button
                       type="button"
@@ -255,7 +273,7 @@ export default function Login({ homePage, handleModal }) {
                       aria-label={fieldValue.showPassword ? 'Hide password' : 'Show password'}
                       onClick={() => handleChange('showPassword', !fieldValue.showPassword)}
                     >
-                      {fieldValue.showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                      {fieldValue.showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
                   )}
                 </div>
@@ -275,25 +293,22 @@ export default function Login({ homePage, handleModal }) {
                     </div>
                   )}
                   <div>
-                    <Link to="/reset-password">
-                      <p className={log.forgot} style={homePage ? { paddingTop: '10px', fontSize: '1.15rem' } : undefined}>Forgot Password?</p>
+                    <Link to="/reset-password" style={{ textDecoration: 'none' }}>
+                      <p className={log.forgot} style={homePage ? { paddingTop: '8px', fontSize: '1.2rem' } : undefined}>Forgot Password?</p>
                     </Link>
                   </div>
                 </div>
                 <div className={log.buttons}>
                   <Button
                     variant="secondary"
-                    className={log.buttontxt}
+                    className={`${log.buttontxt} ${homePage ? log.buttontxtModal : ''}`}
                     type="submit"
                     onSubmit={(event) => handleSubmit(event)}
                   >
-                    Log In
+                    {homePage ? '✦  Log In  ✦' : 'Log In'}
                   </Button>
                 </div>
               </ReactRouterForm>
-              <Link to="/signup">
-                <p className={log.create}>Create an Account</p>
-              </Link>
               <div className={log.divider}>
                 <hr className={log.hrLine} />
                 <span>
@@ -302,14 +317,36 @@ export default function Login({ homePage, handleModal }) {
                 <hr className={log.hrLine} />
               </div>
               <div className={log.centerbutton}>
-                <Suspense fallback={<Spinner loading={loading} />}>
-                  <GoogleLogin
-                    onSuccess={(credentialResponse) => {
-                      handleGoogleSubmit(credentialResponse.credential);
-                    }}
-                    onError={() => setResponse('error')}
-                  />
-                </Suspense>
+                <div className={homePage ? log.googleHeritageWrap : ''}>
+                  {homePage && (
+                    <div className={log.googleCustomBtn} aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                      </svg>
+                      <span>Continue with Google</span>
+                    </div>
+                  )}
+                  <div className={homePage ? log.googleIframeOverlay : ''}>
+                    <Suspense fallback={<Spinner loading={loading} />}>
+                      <GoogleLogin
+                        width="300"
+                        onSuccess={(credentialResponse) => {
+                          handleGoogleSubmit(credentialResponse.credential);
+                        }}
+                        onError={() => setResponse('error')}
+                      />
+                    </Suspense>
+                  </div>
+                </div>
+              </div>
+              <div className={log.signupPrompt}>
+                <span>New to Tamizhi? </span>
+                <Link to="/signup" style={{ textDecoration: 'none' }}>
+                  <span className={log.create}>Create an Account</span>
+                </Link>
               </div>
             </div>
           </Col>

@@ -50,7 +50,7 @@ export default function Root() {
     if (!tokenContext) {
       const timer = setTimeout(() => {
         setShowModal(true);
-      }, 100000);
+      }, 3000);
       return () => clearTimeout(timer);
     } else {
       return;
