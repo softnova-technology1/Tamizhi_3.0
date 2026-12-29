@@ -33,7 +33,7 @@
 
 .mainTitle {
   padding-top: 100px;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-title);
   font-size: clamp(2.5rem, 8vw, 4.5rem);
   font-weight: 700;
   color: #5d4037;
@@ -107,8 +107,9 @@
 }
 
 .cardTitle {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-family: var(--font-title);
+  font-size: var(--fs-subtitle);
+  line-height: var(--lh-subtitle);
   color: #3e2723;
   margin-bottom: 20px;
   font-weight: 700;
@@ -116,9 +117,9 @@
 }
 
 .cardDesc {
-  font-family: 'EB Garamond', serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #2c1810;
   text-align: left;
   margin-bottom: 30px;
@@ -156,7 +157,7 @@
   color: #f7ef8a;
   border: 1px solid #3e2723;
   padding: clamp(10px, 2vw, 15px) clamp(20px, 4vw, 40px);
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-title);
   font-size: clamp(0.9rem, 2vw, 1.2rem);
   font-weight: 600;
   text-transform: uppercase;

@@ -1,7 +1,7 @@
 .title1 {
   font-weight: bold;
   text-transform: capitalize;
-  margin-bottom: 3rem;
+  margin-bottom: 3.6rem;
 }
 .clickbtn {
   float: right;
@@ -19,7 +19,8 @@
   text-transform: capitalize;
   font-weight: 600;
   margin-bottom: 2rem;
-  font-size: 1.8rem;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
 }
 
 @media (max-width: 768px) {
@@ -33,7 +34,7 @@
   font-weight: 900;
   font-style: normal;
   text-align: center;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-title);
   margin-top: 1.5rem;
   letter-spacing: 0.8px;
   font-size: 1.35rem;
@@ -126,7 +127,7 @@
   font-weight: 900;
   color: #3e2723; 
   text-align: center;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-title);
   opacity: 1;
   margin-bottom: 5px;
   letter-spacing: 0.8px;
@@ -171,7 +172,7 @@
   padding-left: 55px; 
   border-radius: 40px;
   font-size: 1.1rem;
-  font-family: 'EB Garamond', serif;
+  font-family: var(--font-body);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   outline: none;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);

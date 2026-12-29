@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useContext, useState } from 'react';
+import React, { useLayoutEffect, useRef, useContext } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -98,57 +98,67 @@ const infoData = [
 
 const Logo = () => {
     const { language } = useContext(Context);
-    const [activeId, setActiveId] = useState(null);
     const containerRef = useRef(null);
     const scrollRef = useRef(null);
+    const trackRef = useRef(null);
     const logoRef = useRef(null);
+    const dotRefs = useRef([]);
+    const pulsarRefs = useRef([]);
+    const activeIndexRef = useRef(0);
+
+    const setActiveVisual = (nextIndex) => {
+        if (activeIndexRef.current === nextIndex) return;
+        const prevIndex = activeIndexRef.current;
+        activeIndexRef.current = nextIndex;
+
+        if (dotRefs.current[prevIndex]) {
+            dotRefs.current[prevIndex].classList.remove(styles.navDotActive);
+        }
+        if (dotRefs.current[nextIndex]) {
+            dotRefs.current[nextIndex].classList.add(styles.navDotActive);
+        }
+        if (pulsarRefs.current[prevIndex]) {
+            pulsarRefs.current[prevIndex].classList.remove(styles.pulsarActive);
+        }
+        if (pulsarRefs.current[nextIndex]) {
+            pulsarRefs.current[nextIndex].classList.add(styles.pulsarActive);
+        }
+    };
 
     useLayoutEffect(() => {
-        let mm = gsap.matchMedia();
+        const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+
+        const mm = gsap.matchMedia();
 
         mm.add("(min-width: 1025px)", () => {
-            const sections = gsap.utils.toArray(`.${styles.cardWrapper}`);
-            const scrollTween = gsap.to(sections, {
-                x: () => -(scrollRef.current.scrollWidth - scrollRef.current.offsetWidth),
+            const getScrollDistance = () => {
+                if (!trackRef.current || !scrollRef.current) return 0;
+                return Math.max(0, trackRef.current.scrollWidth - scrollRef.current.clientWidth);
+            };
+
+            gsap.to(trackRef.current, {
+                x: () => -getScrollDistance(),
                 ease: "none",
+                force3D: true,
                 scrollTrigger: {
                     id: "logoScroll",
                     trigger: containerRef.current,
                     pin: true,
-                    scrub: 1.5,
-                    snap: {
-                        snapTo: 1 / (sections.length - 1),
-                        duration: { min: 0.2, max: 0.8 },
-                        delay: 0.1,
-                        ease: "power2.inOut"
-                    },
+                    scrub: 0.6,
                     start: "top top",
-                    end: () => `+=${scrollRef.current.scrollWidth - scrollRef.current.offsetWidth}`,
+                    end: () => `+=${getScrollDistance()}`,
                     invalidateOnRefresh: true,
                     anticipatePin: 1,
+                    fastScrollEnd: true,
                     onUpdate: (self) => {
-                        const index = Math.round(self.progress * (sections.length - 1));
-                        if (infoData[index]) {
-                            const newId = infoData[index].id;
-                            setActiveId(prev => (prev !== newId ? newId : prev));
-                        }
+                        const index = Math.min(
+                            infoData.length - 1,
+                            Math.max(0, Math.round(self.progress * (infoData.length - 1)))
+                        );
+                        setActiveVisual(index);
                     }
                 }
-            });
-            sections.forEach((section, i) => {
-                const card = section.querySelector(`.${styles.palmLeafCard}`);
-                gsap.to(card, {
-                    scale: 1.12,
-                    duration: 0.5,
-                    overwrite: "auto",
-                    scrollTrigger: {
-                        trigger: section,
-                        containerAnimation: scrollTween,
-                        start: "left 60%",
-                        end: "left 40%",
-                        scrub: 1,
-                    }
-                });
             });
 
             gsap.to(logoRef.current, {
@@ -159,22 +169,27 @@ const Logo = () => {
                 ease: "sine.inOut"
             });
         });
+
         mm.add("(max-width: 1024px)", () => {
-            gsap.utils.toArray(`.${styles.cardWrapper}`).forEach((card, i) => {
+            gsap.utils.toArray(`.${styles.cardWrapper}`).forEach((card) => {
                 gsap.from(card, {
                     opacity: 0,
-                    y: 50,
-                    duration: 1,
+                    y: 40,
+                    duration: 0.8,
+                    ease: "power2.out",
                     scrollTrigger: {
                         trigger: card,
-                        start: "top 80%",
+                        start: "top 85%",
                         toggleActions: "play none none reverse"
                     }
                 });
             });
         });
 
-        return () => mm.revert();
+        return () => {
+            mm.revert();
+            document.documentElement.style.scrollBehavior = prevScrollBehavior;
+        };
     }, []);
 
     const scrollToCard = (index) => {
@@ -183,8 +198,8 @@ const Logo = () => {
             const total = st.end - st.start;
             const target = st.start + (index / (infoData.length - 1)) * total;
             gsap.to(window, {
-                scrollTo: { y: target },
-                duration: 1.5,
+                scrollTo: { y: target, autoKill: true },
+                duration: 1.1,
                 ease: "power2.inOut"
             });
         }
@@ -213,7 +228,8 @@ const Logo = () => {
                         {infoData.map((item, index) => (
                             <div
                                 key={`highlight-${item.id}`}
-                                className={`${styles.highlightPulsar} ${activeId === item.id ? styles.pulsarActive : ''}`}
+                                ref={(el) => { pulsarRefs.current[index] = el; }}
+                                className={`${styles.highlightPulsar} ${index === 0 ? styles.pulsarActive : ''}`}
                                 style={{ left: `${item.cx}%`, top: `${item.cy}%` }}
                                 onClick={() => scrollToCard(index)}
                                 title={language === 'en' ? item.titleEn : item.titleTn}
@@ -228,7 +244,8 @@ const Logo = () => {
                     {infoData.map((item, index) => (
                         <button
                             key={`dot-${item.id}`}
-                            className={`${styles.navDot} ${activeId === item.id ? styles.navDotActive : ''}`}
+                            ref={(el) => { dotRefs.current[index] = el; }}
+                            className={`${styles.navDot} ${index === 0 ? styles.navDotActive : ''}`}
                             onClick={() => scrollToCard(index)}
                             aria-label={`Scroll to ${item.titleEn}`}
                         >
@@ -241,13 +258,10 @@ const Logo = () => {
             </div>
 
             <div className={styles.scrollStripContainer} ref={scrollRef}>
-                <div className={styles.scrollStripInner}>
+                <div className={styles.scrollStripInner} ref={trackRef}>
                     {infoData.map((item) => (
                         <div key={item.id} className={styles.cardWrapper}>
-                            <div
-                                className={`${styles.palmLeafCard} ${activeId === item.id ? styles.cardActive : ''}`}
-                                onClick={() => setActiveId(activeId === item.id ? null : item.id)}
-                            >
+                            <div className={styles.palmLeafCard}>
                                 <div className={styles.cardHeader}>
                                     <div className={styles.cardIcon}>{item.icon}</div>
                                     <img src={item.img} alt={item.titleEn} className={styles.objectImg} />

@@ -14,7 +14,7 @@ html {
 }
 
 .aboutContainer {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-body);
   color: var(--text-dark);
   background: url('https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/sand.webp') no-repeat bottom fixed;
   background-size: cover;
@@ -45,7 +45,7 @@ html {
 }
 
 .heroTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-title);
   font-size: 6rem;
   color: #fff;
   text-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -83,7 +83,7 @@ html {
 .introSection {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: 6rem 2rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
@@ -95,9 +95,10 @@ html {
 }
 
 .introHeading {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem;
-  margin-bottom: 1.5rem;
+  font-family: var(--font-title);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  margin-bottom: 3.2rem;
   color: var(--primary-glow);
   position: relative;
 }
@@ -113,8 +114,8 @@ html {
 }
 
 .introParagraph {
-  font-size: 1.2rem;
-  line-height: 1.8;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #555;
   text-align: justify;
 }
@@ -123,7 +124,8 @@ html {
   text-align: left;
 }
 .intopara{
-  font-size: 1.8rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .introImageWrapper {
@@ -250,7 +252,7 @@ html {
 }
 
 .roadmapTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-title);
   font-size: 2.2rem;
   color: var(--primary-glow);
   margin-bottom: 1rem;

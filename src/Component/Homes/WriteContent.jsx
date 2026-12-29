@@ -188,6 +188,16 @@ const WriteContent = () => {
           autoComplete="off"
           onSubmit={handleSubmit}
         >
+          <div className={styles.scrollFormHeader}>
+            <h3 className={styles.scrollFormTitle}>
+              {language === 'en' ? 'Submit a Correction' : 'பிழை திருத்தம்'}
+            </h3>
+            <div className={styles.scrollFormOrnament} aria-hidden="true">
+              <span />
+              <i>❖</i>
+              <span />
+            </div>
+          </div>
           {responseData && <div className={styles.statusMsg}>{responseData}</div>}
 
           <div className={styles.formContents} ref={contentsRef}>

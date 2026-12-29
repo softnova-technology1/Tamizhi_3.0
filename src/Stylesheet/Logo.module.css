@@ -56,7 +56,7 @@
 
 .sectionHeader {
     position: absolute;
-    top: 50px;
+    top: max(24px, calc(50% - 210px - 70px - var(--section-header-gap)));
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
@@ -67,7 +67,7 @@
 }
 
 .sectionTitle h2 {
-    font-family: 'Times New Roman', Times, serif;
+    font-family: var(--font-title);
     font-weight: 900;
     font-size: 2.5rem;
     color: #554108;
@@ -76,7 +76,7 @@
 }
 
 .sectionTitle p {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-body);
     color: #8B7355;
     font-size: 1rem;
     font-style: italic;
@@ -90,15 +90,13 @@
     display: flex;
     align-items: center;
     position: relative;
-    padding-left: 30px; 
 }
 
 .scrollStripInner {
     display: flex;
-    gap: 70px;
-    height: 60%;
-    padding: 30px 100px 30px 0;
-  
+    gap: 56px;
+    padding: 40px 100px 40px 32px;
+    will-change: transform;
 }
 
 .cardWrapper {
@@ -111,36 +109,19 @@
 
 .palmLeafCard {
     width: 100%;
-    height: 420px; 
+    height: 430px;
     background: #E8D3B9;
     border-radius: 12px;
-    padding: 25px;
+    padding: 22px 24px;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    transform-origin: center;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
-    cursor: pointer;
     box-shadow:
         5px 10px 20px rgba(0, 0, 0, 0.15),
         inset 0 0 50px rgba(139, 115, 85, 0.2);
     border: 3px solid #C9A34E;
     overflow: hidden;
-}
-
-.palmLeafCard:hover {
-    box-shadow:
-        10px 20px 35px rgba(0, 0, 0, 0.25),
-        0 0 20px rgba(201, 163, 78, 0.3);
-}
-
-
-.cardActive {
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.3),
-        0 0 35px rgba(201, 163, 78, 0.5) !important;
-    border-color: #2c2006 !important;
 }
 
 .cardHeader {
@@ -166,12 +147,7 @@
     height: 120px;
     object-fit: contain;
     filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
-    transition: transform 0.4s ease;
     z-index: 2;
-}
-
-.palmLeafCard:hover .objectImg {
-    transform: scale(1.15) rotate(-5deg);
 }
 
 .cardContent {
@@ -189,14 +165,14 @@
 }
 
 .cardContent h3 {
-    font-family: 'Cinzel', serif;
+    font-family: var(--font-title);
     font-size: 1.6rem;
     color: #4A3A31;
     margin: 0;
 }
 
 .tamilSubtitle {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-body);
     font-size: 1.2rem;
     color: #8B7355;
     font-weight: 600;
@@ -204,7 +180,7 @@
 }
 
 .tamilPoetic {
-    font-family: 'Cinzel', serif;
+    font-family: var(--font-title);
     font-size: 1rem;
     color: #33290e;
     font-weight: 800;
@@ -217,16 +193,14 @@
 }
 
 :global(html[lang="ta"]) .tamilPoetic {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-body);
     font-style: normal;
     text-align: left;
 }
 
 .descriptionBody {
     position: relative;
-    max-height: 180px;
-    overflow-y: auto;
-    padding-right: 15px;
+    overflow: visible;
 }
 
 
@@ -240,7 +214,7 @@
 }
 
 .meaningText {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-body);
     font-size: 1.2rem;
     color: #1a110c;
     line-height: 1.7;
@@ -343,7 +317,7 @@
 
 .navigationDots {
     position: absolute;
-    bottom: -60px;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;

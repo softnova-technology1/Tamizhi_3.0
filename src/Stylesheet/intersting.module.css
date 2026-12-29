@@ -112,7 +112,7 @@
   font-size: 30px;
   font-weight: bold;
   margin-bottom: 30px;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--font-title);
   text-transform: capitalize;
 }
 

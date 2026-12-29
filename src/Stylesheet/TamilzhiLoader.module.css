@@ -26,7 +26,7 @@
 }
 
 .p1 {
-  font-family: 'Oi', sans-serif;
+  font-family: var(--font-title);
   font-style: italic;
   font-size: 8rem;
   font-weight: bold;
@@ -43,7 +43,7 @@
 .langName {
   margin-top: 2rem;
   color: #ff8c00;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-body);
   letter-spacing: 0.5rem;
   font-size: 1.2rem;
   font-weight: 300;

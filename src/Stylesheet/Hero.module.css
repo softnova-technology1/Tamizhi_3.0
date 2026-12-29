@@ -100,7 +100,7 @@
 }
 
 .quote {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   font-style: italic;

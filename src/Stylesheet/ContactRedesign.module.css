@@ -11,7 +11,7 @@
 }
 
 .contactContainer {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-body);
   color: var(--text-dark);
   background: url("https://tamizhiv2.s3.eu-north-1.amazonaws.com/tamizhi2-0/sand.webp") no-repeat bottom fixed;
   background-size: cover;
@@ -109,7 +109,7 @@
 }
 
 .heroTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-title);
   font-size: 5rem;
   color: #ffffff;
   text-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -161,7 +161,7 @@
 }
 
 .sectionHeading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-title);
   font-size: 2.5rem;
   color: white;
   margin-bottom: 2.5rem;
@@ -193,7 +193,7 @@
   border: 1px solid rgba(0,0,0,0.1);
   background: rgba(255,255,255,0.8);
   font-size: 2.0rem;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.3s ease;
   color: var(--text-dark);
 }

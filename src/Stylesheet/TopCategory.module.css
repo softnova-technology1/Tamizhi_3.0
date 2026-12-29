@@ -9,7 +9,7 @@
   font-weight: bold;
   margin-bottom: 20px;
   position: relative;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: var(--font-title);
 }
 .caromain {
   display: flex;

@@ -28,7 +28,7 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), inset 0 0 100px rgba(184, 134, 11, 0.1);
   padding: 2rem 5% 4rem 5%;
   position: relative;
-  font-family: 'EB Garamond', serif;
+  font-family: var(--font-body);
   color: #3e2723;
   margin: 0;
 }
@@ -125,7 +125,7 @@
 
 .ancientCard h1,
 .ancientCard h2 {
-  font-family: 'Cinzel', serif !important;
+  font-family: var(--font-title) !important;
   font-size: 2.8rem !important;
   color: #1a0f0a !important;
   text-transform: uppercase;
@@ -144,8 +144,9 @@
 }
 
 .ancientCard h3 {
-  font-family: 'Cinzel', serif !important;
-  font-size: 1.9rem !important;
+  font-family: var(--font-title) !important;
+  font-size: var(--fs-card-title) !important;
+  line-height: var(--lh-card-title) !important;
   font-weight: 800 !important;
   color: #2b1810 !important;
   margin-top: 3rem !important;
@@ -160,13 +161,13 @@
 
 .ancientCard p,
 .ancientCard li {
-  font-size: 1.8rem !important;
-  line-height: 1.8 !important;
+  font-size: var(--fs-body) !important;
+  line-height: var(--lh-body) !important;
   text-align: justify;
   margin-bottom: 1.5rem;
   color: #181109 !important;
   font-weight: 500 !important;
-  font-family: 'EB Garamond', serif !important;
+  font-family: var(--font-body) !important;
 }
 
 :global(html[lang="ta"]) .ancientCard p,
@@ -189,7 +190,7 @@
   background-color: transparent;
   border: 1px solid #d4af37;
   color: #8b4513;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-title);
   font-size: 1.4rem;
   text-transform: uppercase;
   padding: 0.8rem 1.8rem;

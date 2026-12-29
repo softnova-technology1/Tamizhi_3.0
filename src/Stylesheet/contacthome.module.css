@@ -1,36 +1,120 @@
 .contactSection {
-  padding: 9.6rem 1.5rem;
+  padding: 6.4rem clamp(1.5rem, 3vw, 3.6rem);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.headerWrap {
+  margin-bottom: clamp(2.4rem, 3.5vw, 4rem);
 }
 
 .title {
-  font-size: 3.5rem;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
   font-weight: 800;
   text-transform: uppercase;
   color: #3e2723;
 }
 
-/* Left Hexagon Image Card */
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 3.2vw, 4rem);
+  align-items: center;
+}
+
+.videoCol,
+.bookCol {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Left Dravidian Mandapam Archway & Carved Pillar Video Frame */
 .imageWrapper {
   position: relative;
   width: 100%;
-  max-width: 450px;
-  height: 495px;
+  max-width: 560px;
+  height: 570px;
   margin: 0 auto;
-  filter: drop-shadow(0 22px 40px rgba(31, 13, 5, 0.25));
+  padding-top: 26px;
 }
 
-.archClipDefs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.hexClipContainer {
+.mandapamFrame {
+  position: relative;
   width: 100%;
   height: 100%;
-  clip-path: url(#contactHexClip);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 12px 12px;
+  border-radius: 140px 140px 14px 14px / 48px 48px 14px 14px;
+  background: linear-gradient(
+    180deg,
+    #70421f 0%,
+    #4c2810 18%,
+    #351908 62%,
+    #251004 100%
+  );
+  border: 2px solid #b58446;
+  box-shadow:
+    0 24px 48px rgba(24, 9, 2, 0.44),
+    inset 0 0 28px rgba(0, 0, 0, 0.58),
+    inset 0 2px 2px rgba(255, 224, 178, 0.25);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.mandapamFrame:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 54px rgba(24, 9, 2, 0.5),
+    inset 0 0 28px rgba(0, 0, 0, 0.58);
+}
+
+.archCrown {
+  height: 22px;
+  margin: 0 26px 8px 26px;
+  border-radius: 100px 100px 4px 4px / 24px 24px 4px 4px;
+  border: 1.5px solid rgba(207, 161, 95, 0.65);
+  border-bottom: none;
+  background: linear-gradient(180deg, rgba(207, 161, 95, 0.2) 0%, rgba(92, 48, 20, 0.12) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.archCrownInner {
+  width: 68%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #cfa15f, transparent);
+}
+
+.mandapamBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.sidePillar {
+  width: 34px;
+  height: 100%;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.videoViewport {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border-radius: 88px 88px 8px 8px / 28px 28px 8px 8px;
   overflow: hidden;
+  border: 2px solid #cfa15f;
+  box-shadow:
+    inset 0 0 24px rgba(18, 7, 1, 0.55),
+    0 0 0 3px rgba(58, 26, 10, 0.85),
+    0 6px 16px rgba(0, 0, 0, 0.45);
   background: #1f0d05;
 }
 
@@ -41,97 +125,727 @@
   display: block;
 }
 
-.hexBorderSvg {
+.templePlinth {
+  margin-top: 10px;
+  padding: 7px 14px;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(180deg, #5d3216 0%, #3d1c0a 100%);
+  border: 1px solid rgba(207, 161, 95, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.2);
+}
+
+.videoCaptionBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.captionLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(207, 161, 95, 0.7), transparent);
+}
+
+.captionDiamond {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #cfa15f;
+  line-height: 1;
+}
+
+.captionText {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #f4dc9e;
+  white-space: nowrap;
+}
+
+.topSealCoin {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(24, 9, 2, 0.6));
+}
+
+/* =========================================================
+   3D Realistic Openable Heritage Book (Contact Form)
+   ========================================================= */
+.bookPerspective {
+  width: 100%;
+  perspective: 2200px;
+}
+
+.bookStage {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* When closed, shift stage left by 25% so the right-half upright book is centered */
+.bookClosed {
+  transform: translateX(-25%);
+}
+
+.bookOpening,
+.bookOpened {
+  transform: translateX(0%);
+}
+
+.bookClosing {
+  transform: translateX(-25%);
+}
+
+/* Closed Leather Cover: half-width (50% of two-page spread), hinged at center spine */
+.bookCover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  z-index: 20;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bookClosed .bookCover {
+  cursor: pointer;
+  transform: rotateY(0deg) translateZ(4px);
+}
+
+.bookClosed .bookCover:hover {
+  transform: rotateY(-12deg) translateZ(4px);
+}
+
+.bookOpening .bookCover,
+.bookOpened .bookCover {
+  transform: rotateY(-180deg) translateZ(4px);
+  pointer-events: none;
+}
+
+.bookClosing .bookCover {
+  transform: rotateY(0deg) translateZ(4px);
+  pointer-events: none;
+}
+
+
+
+.coverFront,
+.coverBack {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* Right Option B: Frosted Parchment + Temple Pillar Borders Card */
-.formWrapper {
-  position: relative;
-  border-radius: 32px;
-  padding: 3.2rem 4.6rem;
-  background: rgba(255, 248, 234, 0.72);
-  backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(207, 161, 95, 0.65);
-  box-shadow: 0 22px 46px rgba(31, 13, 5, 0.14);
+.coverFront {
+  border-radius: 4px 14px 14px 4px;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(168, 92, 42, 0.28), transparent 55%),
+    linear-gradient(135deg, #4b2411 0%, #2d1206 52%, #1d0a03 100%);
+  border: 2px solid #6b3b1e;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.65),
+    inset 16px 0 20px rgba(0, 0, 0, 0.45),
+    10px 18px 34px rgba(24, 9, 2, 0.52);
+  padding: 22px 20px 22px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.pillarLeft,
-.pillarRight {
+/* Back face of the front cover: exact uploaded parchment texture */
+.coverBack {
+  transform: rotateY(180deg);
+  border-radius: 14px 4px 4px 14px;
+  background-color: #f1d99d;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(120, 82, 32, 0.32) 0%,
+      rgba(120, 82, 32, 0.04) 14%,
+      transparent 88%,
+      rgba(120, 82, 32, 0.22) 100%
+    ),
+    url('/images/book-parchment-bg.jpg');
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  border: 8px solid #3a1a0a;
+  border-right: none;
+  box-shadow: inset -12px 0 24px rgba(92, 58, 16, 0.24);
+}
+
+
+
+/* Stacked paper edge thickness visible on the right edge of closed book */
+.coverPageEdges {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: -8px;
+  width: 8px;
+  border-radius: 0 5px 5px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #e6d0a7 0px,
+    #c8a675 1px,
+    #f3e3c2 2px
+  );
+  border: 1px solid #6b3b1e;
+  border-left: none;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Realistic 3D Brass/Bronze Spiral Binding (Closed Book Spine) */
+.coverSpiralBinding {
   position: absolute;
   top: 22px;
   bottom: 22px;
-  height: calc(100% - 44px);
-  width: 28px;
+  left: -14px;
+  width: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.spiralRingItem {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.spiralHole {
+  position: absolute;
+  left: 26px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #0c0401 0%, #240f05 70%, #4d2511 100%);
+  box-shadow:
+    inset 1px 2px 3px rgba(0, 0, 0, 0.95),
+    0 1px 1px rgba(207, 161, 95, 0.25);
+}
+
+.spiralWire {
+  position: absolute;
+  left: 0;
+  width: 34px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #4c2f10 0%,
+    #cfa15a 26%,
+    #faebc0 46%,
+    #a8742c 74%,
+    #2f1a06 100%
+  );
+  border: 0.5px solid rgba(58, 32, 8, 0.75);
+  box-shadow:
+    0 3px 5px rgba(0, 0, 0, 0.68),
+    inset 0 1px 1px rgba(255, 248, 220, 0.65);
+  transform: rotate(-7deg);
+}
+
+.coverBrassCornerTL,
+.coverBrassCornerTR,
+.coverBrassCornerBL,
+.coverBrassCornerBR {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #cfa15f;
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.coverBrassCornerTL { top: 10px; left: 40px; border-width: 2.5px 0 0 2.5px; }
+.coverBrassCornerTR { top: 10px; right: 10px; border-width: 2.5px 2.5px 0 0; }
+.coverBrassCornerBL { bottom: 10px; left: 40px; border-width: 0 0 2.5px 2.5px; }
+.coverBrassCornerBR { bottom: 10px; right: 10px; border-width: 0 2.5px 2.5px 0; }
+
+.coverInnerBorder {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(207, 161, 95, 0.45);
+  border-radius: 6px;
+  padding: 2.6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(207, 161, 95, 0.08), transparent 72%);
+}
+
+.coverSeal {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8b2615, #4a1108);
+  border: 2px solid #cfa15f;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px rgba(247, 228, 190, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7e4be;
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1.4rem;
+}
+
+.coverEyebrow {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #cfa15f;
+  margin-bottom: 0.6rem;
+}
+
+.coverTitle {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 2vw, 2.3rem);
+  line-height: 1.25;
+  font-weight: 800;
+  color: #f7e4be;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  margin: 0 0 1.2rem 0;
+}
+
+.coverOrnament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cfa15f;
+  margin-bottom: 1.8rem;
+}
+
+.coverOrnament span {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cfa15f, transparent);
+}
+
+.coverHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 161, 95, 0.55);
+  background: rgba(207, 161, 95, 0.14);
+  color: #f7e4be;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  margin: 0;
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: translateY(0); opacity: 0.88; }
+  50% { transform: translateY(-2px); opacity: 1; }
+}
+
+/* Open Two-Page Book Spread (First Page: Form appears immediately under cover) */
+.bookSpread {
+  position: relative;
+  z-index: 10;
+  transform: translateZ(1px);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bookClosed .bookSpread {
+  clip-path: inset(0 0 0 50%);
+  opacity: 1;
+  pointer-events: none;
+  transition: clip-path 0.42s cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+}
+
+.bookOpening .bookSpread,
+.bookOpened .bookSpread {
+  clip-path: inset(-30px -12px -24px -12px);
+  opacity: 1;
+  transition: clip-path 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) 0.38s;
+}
+
+.bookOpening .bookSpread {
+  pointer-events: none;
+}
+
+.bookOpened .bookSpread {
+  pointer-events: auto;
+}
+
+.bookClosing .bookSpread {
+  clip-path: inset(0 0 0 50%);
+  opacity: 1;
+  pointer-events: none;
+  transition: clip-path 0.42s cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+}
+
+.leatherBinding {
+  position: relative;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #5d3017 0%, #3a1a0a 55%, #260f04 100%);
+  border: 1.5px solid #2b1105;
+  box-shadow:
+    0 22px 44px rgba(24, 9, 2, 0.45),
+    inset 0 1px 1px rgba(255, 224, 178, 0.2);
+}
+
+.brassCorner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #b88b4a;
+  border-style: solid;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.brassTL { top: 4px; left: 4px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.brassTR { top: 4px; right: 4px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.brassBL { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.brassBR { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.sideClasp {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 54px;
+  background: linear-gradient(180deg, #5d3017, #2c1206);
+  border: 1px solid #1f0a02;
+  border-radius: 3px;
+  z-index: 4;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.claspLeft { left: -5px; }
+.claspRight { right: -5px; }
+
+.pagesDeck {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 3.4rem 3.8rem 2.8rem 3.8rem;
+  background-color: #f2da9d;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(116, 78, 28, 0.34) 0%,
+      rgba(116, 78, 28, 0.08) 3.2%,
+      transparent 16%,
+      transparent 44%,
+      rgba(128, 86, 32, 0.28) 49.3%,
+      rgba(92, 58, 18, 0.52) 50%,
+      rgba(128, 86, 32, 0.28) 50.7%,
+      transparent 56%,
+      transparent 84%,
+      rgba(116, 78, 28, 0.08) 96.8%,
+      rgba(116, 78, 28, 0.34) 100%
+    ),
+    url('/images/book-parchment-bg.jpg');
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  box-shadow:
+    inset 0 0 28px rgba(138, 96, 36, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  overflow: visible;
+}
+
+.spineCrease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(62, 32, 12, 0.08) 35%,
+    rgba(45, 20, 6, 0.22) 50%,
+    rgba(62, 32, 12, 0.08) 65%,
+    transparent 100%
+  );
   pointer-events: none;
   z-index: 1;
-  opacity: 0.9;
 }
 
-.pillarLeft {
-  left: 10px;
+/* Open Book Center Spiral Binding Rings */
+.openSpiralBinding {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
 }
 
-.pillarRight {
-  right: 10px;
-  transform: scaleX(-1);
+.openSpiralItem {
+  position: relative;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.openHoleLeft,
+.openHoleRight {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #1a0b03 0%, #4b2a14 75%, #8a6336 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.openSpiralWire {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #4c2f10 0%,
+    #cfa15a 26%,
+    #faebc0 46%,
+    #a8742c 74%,
+    #2f1a06 100%
+  );
+  border: 0.5px solid rgba(58, 32, 8, 0.72);
+  box-shadow:
+    0 3px 5px rgba(24, 12, 2, 0.45),
+    inset 0 1px 1px rgba(255, 248, 220, 0.65);
+}
+
+.closeBookBtn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(92, 74, 48, 0.45);
+  background: rgba(211, 193, 157, 0.85);
+  color: #231f1b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.2s ease;
+}
+
+.closeBookBtn:hover {
+  background: #4b220c;
+  color: #f7e4be;
+  border-color: #cfa15f;
+}
+
+.quillInkwell {
+  position: absolute;
+  top: -22px;
+  right: 16px;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(24, 9, 2, 0.4));
+}
+
+.bookContent {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6.4rem;
+  align-items: center;
+}
+
+.leftPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 1.2rem 1rem 0.6rem;
+}
+
+.leftPageSeal {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8b2615, #4a1108);
+  border: 2px solid #cfa15f;
+  box-shadow:
+    0 6px 14px rgba(31, 13, 5, 0.28),
+    inset 0 0 0 2px rgba(247, 228, 190, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7e4be;
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+
+.leftPageEyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #5c4932;
+  margin-bottom: 0.5rem;
+}
+
+.leftPageNote {
+  font-size: 1.28rem;
+  line-height: 1.6;
+  color: #2f2821;
+  max-width: 28ch;
+  margin: 0 0 0.4rem 0;
+}
+
+.rightPage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.6rem 0.6rem 0.6rem 1.2rem;
+}
+
+.rightPageTitle {
+  font-family: var(--font-title);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #231f1b;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(74, 58, 38, 0.32);
 }
 
 .formTitle {
-  font-size: 2.3rem;
-  font-weight: 800;
-  color: #1f0d05;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
+  font-weight: 900;
+  color: #231f1b;
   text-align: center;
-  margin-bottom: 2.4rem;
-  font-family: Georgia, 'Times New Roman', serif;
+  margin-bottom: 0.4rem;
+  padding: 0 0.6rem;
+  font-family: var(--font-title);
+  letter-spacing: 0.02em;
+}
+
+.titleOrnament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8b5a2b;
+  font-size: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.titleOrnament span {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8b5a2b, transparent);
 }
 
 .inputBox {
   width: 100%;
-  padding: 0.9rem 0.25rem;
+  padding: 0.75rem 0.35rem;
   font-size: 1.35rem;
-  color: #3e2723;
+  color: #231f1b;
   background: transparent;
   border: none;
-  border-bottom: 1.5px solid rgba(139, 69, 19, 0.45);
+  border-bottom: 1.5px solid rgba(74, 58, 38, 0.48);
   outline: none;
   transition: border-color 0.25s ease;
 }
 
 .inputBox::placeholder,
 .textArea::placeholder {
-  color: #7c5c46;
+  color: #5c4932;
   font-style: italic;
 }
 
 .inputBox:focus,
 .textArea:focus {
-  border-bottom-color: #cfa15f;
+  border-bottom-color: #381b0c;
 }
 
+.inputBox:-webkit-autofill,
+.inputBox:-webkit-autofill:hover,
+.inputBox:-webkit-autofill:focus,
+.inputBox:-webkit-autofill:active {
+  -webkit-text-fill-color: #231f1b !important;
+  caret-color: #231f1b;
+  background-color: transparent !important;
+  transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s;
+}
+
+/* Ruled Manuscript Textarea */
 .textArea {
   width: 100%;
-  min-height: 110px;
-  padding: 1rem 1.1rem;
-  margin-top: 0.5rem;
+  min-height: 118px;
+  padding: 0.85rem 1.1rem;
+  margin-top: 0.6rem;
   font-size: 1.35rem;
-  color: #3e2723;
-  background: rgba(255, 255, 255, 0.35);
-  border: 1px solid rgba(139, 69, 19, 0.35);
-  border-radius: 14px;
+  line-height: 28px;
+  color: #231f1b;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(120, 82, 30, 0.22) 28px
+    ),
+    rgba(246, 225, 168, 0.42);
+  border: 1px solid rgba(120, 82, 30, 0.4);
+  border-radius: 8px;
   outline: none;
   resize: vertical;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  box-shadow: inset 0 1px 4px rgba(62, 32, 12, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .textArea:focus {
-  border-color: #cfa15f;
-  background: rgba(255, 255, 255, 0.55);
+  border-color: #5d3017;
 }
 
 .submitButton {
@@ -139,25 +853,27 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  margin-top: 1.4rem;
+  margin-top: 1.6rem;
   padding: 0.9rem 2.4rem;
   border-radius: 999px;
-  border: 1px solid #cfa15f;
-  background: linear-gradient(135deg, #cfa15f, #8c6a3e);
-  color: #1f0d05;
-  font-size: 1.15rem;
+  border: 1.5px solid #cfa15f;
+  background: linear-gradient(135deg, #6e2612 0%, #3d1206 100%);
+  color: #f7e4be;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.28s ease;
-  box-shadow: 0 8px 20px rgba(31, 13, 5, 0.18);
+  box-shadow:
+    inset 0 0 0 1px rgba(247, 228, 190, 0.22),
+    0 6px 16px rgba(31, 13, 5, 0.28);
 }
 
 .submitButton:hover {
-  background: linear-gradient(135deg, #d4af37, #cfa15f);
+  background: linear-gradient(135deg, #873119 0%, #4e1808 100%);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(207, 161, 95, 0.4);
+  box-shadow: 0 10px 22px rgba(31, 13, 5, 0.36);
 }
 
 .btnArrow {
@@ -174,18 +890,18 @@
   justify-content: center;
   align-items: center;
   gap: 1.2rem;
-  margin-top: 2.2rem;
+  margin-top: 2rem;
 }
 
 .iconborder,
 .iconborder1,
 .iconborder2,
 .iconborder3 {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
-  border: 1.5px solid #cfa15f;
-  background: rgba(255, 248, 234, 0.7);
+  border: 1.5px solid rgba(60, 27, 9, 0.45);
+  background: rgba(60, 27, 9, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -196,17 +912,55 @@
 .iconborder1:hover,
 .iconborder2:hover,
 .iconborder3:hover {
-  background: #cfa15f;
+  background: #381b0c;
+  border-color: #381b0c;
   transform: translateY(-2px);
 }
 
-.iconcolor {
-  color: #3e2723;
+.iconcolor,
+.iconcolor:visited {
+  color: #231f1b !important;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.iconcolor svg {
+  color: inherit;
+  fill: currentColor;
+}
+
+.iconborder:hover .iconcolor,
+.iconborder1:hover .iconcolor,
+.iconborder2:hover .iconcolor,
+.iconborder3:hover .iconcolor {
+  color: #f7e4be;
+}
+
+.formCornerObj {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(24, 9, 2, 0.45));
+}
+
+.formObjTL {
+  top: -16px;
+  left: -14px;
+}
+
+.formObjBR {
+  bottom: -14px;
+  right: -12px;
+  width: 86px;
+  height: 86px;
 }
 
 .iconcolor1 {
@@ -242,23 +996,74 @@
   border: 1px solid rgba(217, 119, 6, 0.35);
 }
 
-@media (max-width: 768px) {
-  .contactSection {
-    padding: 5.6rem 1.5rem;
+@media (max-width: 992px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
   }
 
   .imageWrapper {
-    height: 360px;
-    max-width: 325px;
+    max-width: 480px;
+    height: 460px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 4.8rem 1.5rem;
   }
 
-  .formWrapper {
-    padding: 2.4rem 3.4rem;
-    border-radius: 24px;
+  .imageWrapper {
+    height: 400px;
+    max-width: 360px;
   }
 
-  .pillarLeft,
-  .pillarRight {
-    width: 22px;
+  .sidePillar {
+    width: 24px;
+  }
+
+  .bookClosed,
+  .bookClosing {
+    transform: translateX(0);
+  }
+
+  .bookCover {
+    left: 0;
+    width: 100%;
+  }
+
+  .bookClosed .bookSpread {
+    clip-path: inset(0 0 0 0);
+    opacity: 0.25;
+  }
+
+  .pagesDeck {
+    min-height: 480px;
+    padding: 2.4rem 1.8rem 2rem 1.8rem;
+  }
+
+  .openSpiralBinding {
+    display: none;
+  }
+
+  .bookContent {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .leftPage,
+  .rightPage {
+    padding: 0.4rem 0;
+  }
+
+  .quillInkwell {
+    width: 52px;
+    height: 52px;
+    top: -18px;
+    right: 10px;
+  }
+
+  .formTitle {
+    padding: 0 1.4rem;
   }
 }

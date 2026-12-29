@@ -11,7 +11,7 @@
   font-size: 2rem;
   justify-content: center;
   font-weight: bold;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: var(--font-title);
 }
 
 .kingtop1 h1 {
@@ -19,7 +19,7 @@
   justify-content: center;
   font-weight: bold;
   text-transform: uppercase;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: var(--font-title);
 }
 
 .kingdesc {
@@ -72,7 +72,7 @@
   justify-content: center;
   font-weight: bold;
   text-transform: uppercase;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: var(--font-title);
 }
 
 .kingtop2 {
@@ -91,7 +91,7 @@
   font-size: 2rem;
   justify-content: center;
   font-weight: bold;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: var(--font-title);
 }
 
 .kingdesc {

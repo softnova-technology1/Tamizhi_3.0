@@ -111,7 +111,7 @@
 }
 
 .comingSoonText {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-title);
   font-size: 5rem;
   color: #fff;
   letter-spacing: 15px;
@@ -132,7 +132,7 @@
 }
 
 .tagline {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   color: #e0e0e0;
   font-size: 1.4rem;
   font-weight: 300;

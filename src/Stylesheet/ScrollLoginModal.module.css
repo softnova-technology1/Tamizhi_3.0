@@ -125,19 +125,20 @@
 
 .threadHint {
   position: absolute;
-  top: 18px;
-  right: 44px;
+  top: 22px;
+  left: calc(100% + 10px);
   white-space: nowrap;
-  background: rgba(34, 20, 10, 0.9);
+  background: rgba(34, 20, 10, 0.92);
   color: #f6e3b4;
   border: 1px solid rgba(212, 175, 55, 0.55);
-  font-family: 'EB Garamond', serif;
-  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: 0.4px;
-  padding: 4px 10px;
+  padding: 7px 14px;
   border-radius: 999px;
   opacity: 0;
-  transform: translateX(6px);
+  transform: translateX(-6px);
   pointer-events: none;
   transition: all 0.22s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);

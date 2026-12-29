@@ -5,7 +5,7 @@
   color: #ffffff;
   padding: 10rem 0rem;
   position: relative;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   overflow: hidden;
   border-top: 4px solid #d4af37;
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
@@ -68,7 +68,7 @@
 .logoText {
   font-size: 3.8rem;
   font-weight: 800;
-  font-family: 'Georgia', serif;
+  font-family: var(--font-title);
   letter-spacing: -1px;
   margin: 0;
   background: linear-gradient(135deg, #f1c40f, #d35400);
@@ -89,8 +89,8 @@
 }
 
 .mission {
-  font-size: 1.5rem;
-  line-height: 1.7;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #ffffff;
   max-width: 400px;
   font-style: italic;
@@ -263,7 +263,7 @@
 .tamilText {
   font-size: 1.2rem;
   color: #f1c40f;
-  font-family: 'Times New Roman', serif;
+  font-family: var(--font-body);
   letter-spacing: 1px;
   transform: translateY(-5px);
   font-weight: 500;
